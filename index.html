@@ -1,0 +1,2348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DWDM (CIE-425T) — Visual Exam Field Guide</title>
+<style>
+  :root {
+    --paper: #fbfbfa;
+    --surface: #f9f9f8;
+    --surface-2: #f4f4f2;
+    --white: #ffffff;
+    --ink: #111111;
+    --ink-2: #3f3f46;
+    --muted: #71717a;
+    --hairline: #d4d4d8;
+    --hairline-soft: #e4e4e7;
+    --orange: #f35815;
+    --orange-tint: #fff4ee;
+    --blue: #2563eb;
+    --blue-tint: #eff6ff;
+    --green: #059669;
+    --green-tint: #ecfdf5;
+    --amber: #d97706;
+    --amber-tint: #fffbeb;
+    --red: #dc2626;
+    --red-tint: #fef2f2;
+    --mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  article {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 44px 24px 92px;
+  }
+  @media (max-width: 600px) {
+    article { padding: 24px 14px 64px; }
+    h1 { font-size: 24px !important; }
+    .two-col, .three-col { grid-template-columns: 1fr !important; }
+  }
+
+  /* Header */
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 31px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .lead {
+    margin: 0 0 20px;
+    font-size: 15px;
+    color: var(--ink-2);
+    max-width: 78ch;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding: 11px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .meta-strip strong { color: var(--ink); font-weight: 600; }
+
+  /* Sticky TOC */
+  nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 8px 12px;
+    margin: 0 0 24px;
+    background: rgba(251, 251, 250, 0.95);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--hairline);
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  nav.toc a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+  nav.toc a:hover { color: var(--orange); }
+  .toc-btn {
+    margin-left: auto;
+    appearance: none;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .toc-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* Roadmap */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    border: 1px solid var(--hairline);
+    border-radius: 3px;
+    background: var(--white);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .rm-cell { padding: 10px 12px; border-right: 1px solid var(--hairline-soft); border-bottom: 1px solid var(--hairline-soft); font-size: 12px; }
+  .rm-cell:last-child { border-right: none; }
+  .rm-cell.now { background: var(--orange-tint); box-shadow: inset 0 -2px 0 var(--orange); }
+  .rm-k {
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between;
+  }
+  .rm-cell.now .rm-k { color: var(--orange); }
+  .rm-v { font-weight: 700; color: var(--ink); margin-top: 2px; font-size: 12.5px; }
+  .rm-s { color: var(--ink-2); font-size: 11px; margin-top: 2px; line-height: 1.35; }
+
+  /* Sections */
+  h2 {
+    margin: 50px 0 6px;
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    scroll-margin-top: 52px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .h2-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  h3 {
+    margin: 26px 0 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pyq-badge {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: var(--orange-tint);
+    color: var(--orange);
+    border: 1px solid #fed7c3;
+  }
+  .pyq-badge.hi {
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+  }
+  .sec-intro {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    max-width: 82ch;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--surface-2);
+    padding: 1px 4px;
+    border-radius: 2px;
+    color: var(--ink);
+  }
+  ul.tight { margin: 4px 0 10px; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); }
+  ul.tight li { margin-bottom: 4px; }
+  ul.tight li strong { color: var(--ink); }
+
+  /* Grid helpers */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0 14px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0 14px; }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: 3px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .card.ink { border-color: var(--ink); }
+  .card-k {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--orange);
+    margin-bottom: 3px;
+  }
+  .card-t { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+  .card p { margin: 0 0 6px; font-size: 12.2px; line-height: 1.45; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Figures */
+  figure {
+    margin: 10px 0 16px;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  figure:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .fig-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 13px;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .fig-bar .fig-num { color: var(--ink); font-weight: 700; }
+  .fig-bar-r { display: inline-flex; align-items: center; gap: 10px; }
+  .fig-expand {
+    appearance: none;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    padding: 2px 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .fig-expand:hover { border-color: var(--ink); color: var(--ink); }
+  .fig-canvas {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: var(--white);
+    background-image: radial-gradient(#d4d4d8 0.85px, transparent 0.85px);
+    background-size: 18px 18px;
+    padding: 16px 12px;
+  }
+  .fig-canvas svg { display: block; width: 100%; height: auto; }
+  .fig-canvas svg.svg-wide { min-width: 680px; }
+  figcaption {
+    padding: 9px 13px;
+    border-top: 1px solid var(--hairline-soft);
+    background: #fafaf9;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+  .fig-readout {
+    padding: 8px 13px;
+    border-top: 1px solid var(--hairline-soft);
+    background: var(--orange-tint);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink);
+    min-height: 34px;
+  }
+
+  /* Stepper (Tier 2) */
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+    border-bottom: 1px solid var(--hairline);
+    background: var(--white);
+  }
+  .step-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--hairline-soft);
+    border-bottom: 2px solid transparent;
+    padding: 8px 10px 7px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: background 140ms ease;
+  }
+  .step-btn:last-child { border-right: none; }
+  .step-btn:hover { background: #f8f8f6; }
+  .step-btn.active { background: var(--orange-tint); border-bottom-color: var(--orange); }
+  .step-t { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--muted); display: block; }
+  .step-btn.active .step-t { color: var(--orange); }
+  .step-l { font-size: 11.5px; font-weight: 600; color: var(--ink); display: block; margin-top: 1px; line-height: 1.2; }
+
+  .step-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 9px 13px;
+    border-top: 1px solid var(--hairline-soft);
+    background: var(--white);
+    font-size: 12.2px;
+  }
+  .step-readout .desc { flex: 1 1 360px; color: var(--ink); }
+  .step-readout .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--orange); margin-right: 6px; }
+  .step-nav { display: inline-flex; align-items: center; gap: 6px; }
+  .step-nav button {
+    appearance: none;
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    padding: 3px 9px;
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .step-nav button:hover, .step-nav button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+  /* Simulator Bar (Tier 3) */
+  .sim-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 9px 13px;
+    border-bottom: 1px solid var(--hairline);
+    background: #fafaf9;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .sim-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sim-toggle {
+    appearance: none;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: 2px;
+    padding: 3px 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    cursor: pointer;
+    color: var(--ink-2);
+  }
+  .sim-toggle[aria-pressed="true"] {
+    background: var(--orange-tint);
+    border-color: var(--orange);
+    color: var(--orange);
+    font-weight: 700;
+  }
+  .sim-bar input[type="range"] { width: 88px; accent-color: var(--orange); cursor: pointer; }
+
+  /* Motion & Spotlight */
+  @keyframes flowDash { to { stroke-dashoffset: -20; } }
+  .flow-anim { stroke-dasharray: 5 5; animation: flowDash 0.9s linear infinite; }
+  .morph, .morph rect, .morph path, .morph line, .morph circle, .morph polygon, .morph text {
+    transition: fill 220ms ease, stroke 220ms ease, opacity 220ms ease, transform 220ms ease;
+  }
+  svg.has-spot [data-spotlight] { opacity: 0.25; transition: opacity 150ms ease; }
+  svg.has-spot [data-spotlight].spot-on { opacity: 1; }
+  svg.has-spot [data-edge] { opacity: 0.14; transition: opacity 150ms ease; }
+  svg.has-spot [data-edge].spot-on { opacity: 1; }
+  svg [data-spotlight] { cursor: pointer; }
+
+  /* Tables & Matrix */
+  .matrix-wrap { overflow-x: auto; background: var(--white); margin: 8px 0 14px; border: 1px solid var(--hairline); border-radius: 3px; }
+  .matrix-wrap.ink { border-color: var(--ink); }
+  table.matrix, table.spec { width: 100%; border-collapse: collapse; font-size: 12px; background: var(--white); }
+  table.spec { border: 1px solid var(--ink); border-radius: 3px; margin: 8px 0 14px; }
+  .matrix-wrap table.spec { border: none; margin: 0; }
+  table.matrix th, table.matrix td, table.spec th, table.spec td {
+    padding: 6px 10px; border-bottom: 1px solid var(--hairline-soft); text-align: left; vertical-align: top; line-height: 1.4;
+  }
+  table.matrix tr:last-child td, table.spec tr:last-child td { border-bottom: none; }
+  table.matrix th, table.spec th {
+    font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--muted); background: var(--surface); border-bottom: 1px solid var(--hairline); white-space: nowrap;
+  }
+  table.spec th { color: var(--ink); border-bottom-color: var(--ink); }
+  table.matrix th.mf, table.matrix td.mf { background: #fff9f6; font-weight: 600; }
+  table.matrix td.c, table.matrix th.c { text-align: center; }
+  table.matrix tr.grp td {
+    font-family: var(--mono); font-size: 9.8px; font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--ink-2); background: var(--surface-2); padding: 4px 10px;
+  }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: middle; }
+  .dot.y { background: var(--green); }
+  .dot.p { background: var(--amber); }
+  .dot.n { background: #e4e4e7; }
+  .dot.t { background: var(--orange); }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 7px 12px;
+    font-family: var(--mono); font-size: 10px; color: var(--muted);
+    border-top: 1px solid var(--hairline-soft); background: #fafaf9;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    background: var(--white);
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 8px 0 14px;
+  }
+  figure .kpi-strip { border: none; border-radius: 0; margin: 0; }
+  .kpi-cell { padding: 11px 13px; border-right: 1px solid var(--hairline-soft); border-bottom: 1px solid var(--hairline-soft); }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-k { font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); }
+  .kpi-v { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; line-height: 1.25; }
+  .kpi-s { font-size: 11.8px; color: var(--ink-2); margin-top: 4px; line-height: 1.4; }
+  .kpi-rec { margin-top: 5px; font-family: var(--mono); font-size: 10px; color: var(--green); font-weight: 600; }
+
+  /* Deep Dive */
+  details.deep-dive {
+    border: 1px solid var(--hairline); border-radius: 3px; background: var(--white); margin: 8px 0 12px;
+  }
+  details.deep-dive summary {
+    padding: 7px 12px; cursor: pointer; font-family: var(--mono); font-size: 11px;
+    font-weight: 600; color: var(--ink); background: var(--surface);
+  }
+  details.deep-dive summary:hover { background: var(--surface-2); }
+  details.deep-dive .dd-body { padding: 10px 13px; border-top: 1px solid var(--hairline-soft); font-size: 12.2px; color: var(--ink-2); }
+
+  /* Callout */
+  .callout {
+    border-left: 3px solid var(--orange);
+    background: var(--orange-tint);
+    padding: 8px 12px;
+    margin: 10px 0 14px;
+    font-size: 12.2px;
+    color: var(--ink);
+    border-radius: 0 3px 3px 0;
+  }
+  .callout.blue { border-left-color: var(--blue); background: var(--blue-tint); }
+  .callout.green { border-left-color: var(--green); background: var(--green-tint); }
+  .callout strong { font-family: var(--mono); font-size: 10.8px; letter-spacing: 0.03em; }
+
+  /* Formula grid */
+  .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; margin: 10px 0 14px; }
+  .f-card {
+    background: var(--white); border: 1px solid var(--hairline); border-radius: 3px; padding: 9px 11px;
+  }
+  .f-name { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: 0.05em; }
+  .f-eq { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink); margin: 4px 0 3px; word-break: break-word; }
+  .f-note { font-size: 11px; color: var(--muted); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+    padding: 20px; background: rgba(17, 17, 17, 0.75);
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    width: 100%; max-width: 1280px; max-height: 92vh; overflow: auto;
+    background: var(--white); border: 1px solid var(--ink); border-radius: 4px;
+    background-image: radial-gradient(#d4d4d8 0.85px, transparent 0.85px);
+    background-size: 18px 18px; padding: 18px; position: relative;
+  }
+  .lb-close {
+    position: sticky; top: 0; float: right; appearance: none; background: var(--ink); color: var(--white);
+    border: none; border-radius: 2px; padding: 5px 10px; font-family: var(--mono); font-size: 11px; cursor: pointer;
+  }
+  .lb-inner svg { display: block; width: 100%; height: auto; min-width: 0 !important; }
+
+  /* Info package table */
+  table.infopkg { width: 100%; border-collapse: collapse; font-size: 11.5px; font-family: var(--mono); background: var(--white); }
+  table.infopkg th, table.infopkg td { border: 1px solid var(--hairline); padding: 5px 8px; text-align: left; }
+  table.infopkg th { background: var(--surface-2); color: var(--ink); font-size: 10px; text-transform: uppercase; }
+  table.infopkg tr.ip-head td { background: var(--ink); color: var(--white); font-weight: 700; text-align: center; font-size: 11px; }
+  table.infopkg tr.ip-facts td { background: var(--orange-tint); color: var(--ink); font-size: 11px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+  @media print {
+    body { background: #fff; }
+    article { max-width: none; padding: 0; }
+    figure, table, .kpi-strip, .card, .f-card { break-inside: avoid; }
+    .fig-expand, .step-nav, nav.toc, .lightbox, .sim-bar { display: none !important; }
+    .fig-canvas { overflow: visible; }
+    .fig-canvas svg.svg-wide { min-width: 0 !important; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<article>
+  <div class="kicker">B.Tech 7th Sem · CIE-425T · Last-Night Exam Field Guide</div>
+  <h1>Data Warehousing &amp; Data Mining</h1>
+  <p class="lead">Every syllabus topic across Units 1–4 compressed into diagram-first visual notes, comparison matrices, worked mini-examples, and exact exam punchlines — cross-referenced against Dec 2024, Mid-Term Sep–Oct 2025, and Dec 2025–Jan 2026 papers.</p>
+
+  <div class="meta-strip">
+    <span><strong>PAPER</strong> CIE-425T (75 Marks · 3 Hrs)</span>
+    <span><strong>FORMAT</strong> Q1: 5×5=25 · Q2–Q9: 4×12.5=50</span>
+    <span><strong>FIGURES</strong> 8 Inline SVGs (click Expand ⤢)</span>
+    <span><strong>BADGES</strong> <span class="pyq-badge hi">3/3 PAPERS</span> = near-guaranteed</span>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#u1">U1 · DW &amp; ETL</a>
+    <a href="#u2">U2 · Modeling &amp; OLAP</a>
+    <a href="#u3">U3 · KDD &amp; Classif.</a>
+    <a href="#u4">U4 · Cluster, ARM &amp; AI</a>
+    <a href="#pyq">PYQ Heatmap</a>
+    <a href="#formulas">Formulas</a>
+    <button type="button" class="toc-btn" id="toggle-all-dd">Expand all deep dives</button>
+  </nav>
+
+  <div class="roadmap">
+    <div class="rm-cell now">
+      <div class="rm-k"><span>Q1 · Compulsory</span><span>25 M</span></div>
+      <div class="rm-v">Any 5 of 8 (5M each)</div>
+      <div class="rm-s">Short diffs, tools, factless fact, granularity, conformed dims, outliers, GA vs NN.</div>
+    </div>
+    <div class="rm-cell">
+      <div class="rm-k"><span>Unit 1 · Q2 / Q3</span><span>12.5 M</span></div>
+      <div class="rm-v">DW, 3-Tier &amp; ETL</div>
+      <div class="rm-s">Features, OLTP vs OLAP, 3-tier, metadata, pre-processing, ETL, info packages.</div>
+    </div>
+    <div class="rm-cell">
+      <div class="rm-k"><span>Unit 2 · Q4 / Q5</span><span>12.5 M</span></div>
+      <div class="rm-v">Schemas &amp; OLAP</div>
+      <div class="rm-s">Star/Snowflake/Constellation, OLAP ops, hypercubes, MOLAP/ROLAP/DOLAP, EIS.</div>
+    </div>
+    <div class="rm-cell">
+      <div class="rm-k"><span>Unit 3 · Q6 / Q7</span><span>12.5 M</span></div>
+      <div class="rm-v">KDD &amp; Classification</div>
+      <div class="rm-s">KDD 7 steps, business context, classification issues, Decision Trees, KNN.</div>
+    </div>
+    <div class="rm-cell">
+      <div class="rm-k"><span>Unit 4 · Q8 / Q9</span><span>12.5 M</span></div>
+      <div class="rm-v">Clustering, ARM &amp; AI</div>
+      <div class="rm-s">K-Means, outliers, MBR, link analysis, Apriori/MBA, GA, Neural Networks, tools.</div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UNIT 1                                                                -->
+  <!-- ===================================================================== -->
+  <h2 id="u1">1. Data Warehousing, Building Blocks &amp; ETL <span class="h2-tag">Unit 1 · 12.5 Marks</span></h2>
+  <p class="sec-intro">A Data Warehouse (Inmon) is a <strong>subject-oriented, integrated, time-variant, non-volatile</strong> collection of data in support of management's decision-making process. Remember the mnemonic <code>SITN</code>.</p>
+
+  <div class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-k">S · Feature 1</div>
+      <div class="kpi-v">Subject-Oriented</div>
+      <div class="kpi-s">Organized around major business subjects (Sales, Customer, Product), not daily apps (Order Entry, Billing).</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">I · Feature 2</div>
+      <div class="kpi-v">Integrated</div>
+      <div class="kpi-s">Multiple heterogeneous sources merged with consistent naming, encoding (<code>M/F</code> not <code>1/0</code>), units, and formats.</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">T · Feature 3 <span class="pyq-badge">Dec'25 5M</span></div>
+      <div class="kpi-v">Time-Variant</div>
+      <div class="kpi-s">Stores 5–10+ years of historical snapshots. <strong>Every key implicitly/explicitly includes time</strong> (date/week/month).</div>
+      <div class="kpi-rec">Enables trends, YoY, forecasting</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">N · Feature 4</div>
+      <div class="kpi-v">Non-Volatile</div>
+      <div class="kpi-s">Read-only analytical store. Only 2 ops: <strong>initial load</strong> and <strong>access</strong>. No in-place row updates or deletes.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>EXAM Q (Dec'25 Q2a · 5M) — Why does every DW structure contain a time element?</strong>
+    (1) Tracks historical trends &amp; YoY comparisons (e.g., Q4'24 vs Q4'25). (2) Operational DBs overwrite current values; DW stores timestamped snapshots. (3) Data is loaded in periodic batches, so keys need a date stamp to stay unique. (4) Supports forecasting, seasonality, and auditing/compliance.
+  </div>
+
+  <h3>Database System (OLTP) vs. Data Warehouse (OLAP) <span class="pyq-badge hi">Dec'25 · Dec'24</span></h3>
+  <div class="matrix-wrap ink">
+    <table class="spec">
+      <thead>
+        <tr><th>Dimension</th><th>Operational Database (OLTP)</th><th>Data Warehouse (OLAP)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Purpose</strong></td><td>Run day-to-day business operations (transactions)</td><td>Support strategic analysis &amp; decision-making</td></tr>
+        <tr><td><strong>Orientation</strong></td><td>Application / process-oriented (billing, booking)</td><td>Subject-oriented (customer, product, sales)</td></tr>
+        <tr><td><strong>Data Content</strong></td><td>Current, up-to-the-second, detailed</td><td>Historical (5–10 yrs), summarized + detailed, integrated</td></tr>
+        <tr><td><strong>Operations</strong></td><td>Short, frequent <code>INSERT / UPDATE / DELETE</code></td><td>Bulk periodic load + complex read-only <code>SELECT</code></td></tr>
+        <tr><td><strong>Schema Design</strong></td><td>ER model, highly <strong>normalized</strong> (3NF) — avoids redundancy</td><td>Dimensional (Star/Snowflake), <strong>denormalized</strong> — fast joins</td></tr>
+        <tr><td><strong>Workload</strong></td><td>Thousands of concurrent users, few rows/query</td><td>Dozens/hundreds of analysts, millions of rows/query</td></tr>
+        <tr><td><strong>DB Size</strong></td><td>MBs to GBs</td><td>100s of GBs to TBs / PBs</td></tr>
+        <tr><td><strong>Metric</strong></td><td>Transaction throughput (TPS), ACID</td><td>Query throughput &amp; analytical response time</td></tr>
+        <tr><td><strong>Volatility</strong></td><td>Volatile (updated continuously)</td><td>Non-volatile (append/refresh snapshots only)</td></tr>
+        <tr><td><strong>Users</strong></td><td>Clerks, customers, DBAs, frontline apps</td><td>Executives, managers, data analysts, BI tools</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">Need &amp; Importance <span class="pyq-badge">Dec'24 6.5M</span></div>
+      <div class="card-t">The Compelling Need for Data Warehousing</div>
+      <ul class="tight">
+        <li><strong>Siloed legacy data:</strong> ERP, CRM, Excel, and web logs can't answer cross-department questions together.</li>
+        <li><strong>Protect OLTP performance:</strong> Heavy 5-year aggregation queries would freeze live checkout/ATM systems.</li>
+        <li><strong>Historical memory:</strong> OLTP purges/overwrites old rows; strategy needs multi-year baselines.</li>
+        <li><strong>Single version of truth:</strong> Eliminates conflicting numbers across departments via standardized ETL &amp; cleansing.</li>
+        <li><strong>Business agility:</strong> Self-service reporting for non-technical managers instead of waiting weeks on IT.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">DW vs Data Marts <span class="pyq-badge">Mid'25 2.5M</span></div>
+      <div class="card-t">Enterprise DW vs. Data Marts</div>
+      <ul class="tight">
+        <li><strong>Data Warehouse:</strong> Enterprise-wide, many subjects, multi-source, 100GB–TB+, costly, takes months–years.</li>
+        <li><strong>Data Mart:</strong> Department/subject subset (e.g., Sales or HR mart), 10–100GB, fast (weeks), focused queries.</li>
+        <li><strong>Top-Down (Inmon):</strong> Build normalized EDW first → feed <em>dependent</em> data marts. Consistent, slow ROI.</li>
+        <li><strong>Bottom-Up (Kimball):</strong> Build dimensional marts first (linked via <em>conformed dimensions</em> / bus) → virtual EDW. Fast ROI.</li>
+        <li><strong>Independent Mart:</strong> Sourced directly from OLTP (risks isolated "data silos"). <strong>Hybrid:</strong> EDW + star marts.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Three-Tier Architecture &amp; 6 Building Blocks <span class="pyq-badge hi">3/3 PAPERS</span></h3>
+  <p class="sec-intro">Hover or focus any block below to inspect its role. Memorize both the <strong>3 vertical tiers</strong> (Bottom, Middle, Top) and Ponniah's <strong>6 building blocks</strong> (Source, Staging, Storage, Delivery, Metadata, Management &amp; Control).</p>
+
+  <figure tabindex="0" id="fig-01">
+    <div class="fig-bar">
+      <span><span class="fig-num">FIG 01</span> &nbsp;Three-Tier Data Warehouse Architecture &amp; Building Blocks</span>
+      <span class="fig-bar-r">
+        <span>INTERACTIVE · HOVER / FOCUS NODES</span>
+        <button type="button" class="fig-expand" aria-label="Expand figure 1">Expand ⤢</button>
+      </span>
+    </div>
+    <div class="fig-canvas">
+      <svg id="svg-f1" class="svg-wide" viewBox="0 0 880 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-tier data warehouse architecture diagram">
+        <defs>
+          <marker id="f1-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#111111"/>
+          </marker>
+          <marker id="f1-arr-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#f35815"/>
+          </marker>
+          <marker id="f1-arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#2563eb"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, sans-serif">
+          <!-- Tier background bands -->
+          <rect x="14" y="14" width="698" height="72" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="26" y="32" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#2563eb">TOP TIER · FRONT-END CLIENT (INFORMATION DELIVERY)</text>
+
+          <rect x="14" y="102" width="698" height="68" rx="4" fill="#fff4ee" stroke="#f35815" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="26" y="120" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f35815">MIDDLE TIER · OLAP SERVER (ANALYTICS ENGINE)</text>
+
+          <rect x="14" y="186" width="698" height="154" rx="4" fill="#f9f9f8" stroke="#111111" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="26" y="204" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111111">BOTTOM TIER · WAREHOUSE DATABASE SERVER, STAGING &amp; SOURCES</text>
+
+          <!-- Top Tier Nodes -->
+          <g tabindex="0" data-spotlight="query" data-links="olap,meta" data-detail="Query &amp; Reporting: Ad-hoc SQL, canned reports, scheduled operational summaries for managers.">
+            <rect x="30" y="42" width="152" height="34" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="106" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#111111">Query &amp; Reporting</text>
+          </g>
+          <g tabindex="0" data-spotlight="analysis" data-links="olap,meta" data-detail="OLAP Analysis &amp; EIS: Interactive slice/dice dashboards, drill-down KPIs, Executive Information Systems.">
+            <rect x="198" y="42" width="160" height="34" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="278" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#111111">Analysis / EIS</text>
+          </g>
+          <g tabindex="0" data-spotlight="mining" data-links="olap,dw" data-detail="Data Mining Tools: Discovers hidden patterns (classification, clustering, ARM) from cleaned DW data.">
+            <rect x="374" y="42" width="152" height="34" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="450" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#111111">Data Mining</text>
+          </g>
+          <g tabindex="0" data-spotlight="bi" data-links="olap,marts" data-detail="Dashboards &amp; BI: Visual scorecards, web portals, alerts, and mobile executive views.">
+            <rect x="542" y="42" width="152" height="34" rx="3" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="618" y="63" text-anchor="middle" font-size="12" font-weight="600" fill="#111111">BI Dashboards</text>
+          </g>
+
+          <!-- Middle Tier Node -->
+          <g tabindex="0" data-spotlight="olap" data-links="query,analysis,mining,bi,dw,marts,meta" data-detail="OLAP Server: Implemented via ROLAP (extended RDBMS) or MOLAP (multidimensional arrays) or HOLAP. Translates analytical queries.">
+            <rect x="150" y="128" width="420" height="34" rx="3" fill="#ffffff" stroke="#f35815" stroke-width="1.8"/>
+            <text x="360" y="149" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">OLAP Server  (ROLAP · MOLAP · HOLAP)</text>
+          </g>
+
+          <!-- Bottom Tier: DW & Marts -->
+          <g tabindex="0" data-spotlight="dw" data-links="etl,olap,marts,mining,meta,mgmt" data-detail="Enterprise Data Warehouse (EDW): Central subject-oriented, historical relational/dimensional repository. RDBMS + parallel indexes.">
+            <rect x="130" y="214" width="230" height="44" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+            <text x="245" y="233" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Data Warehouse (EDW)</text>
+            <text x="245" y="249" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">DATA STORAGE · RDBMS</text>
+          </g>
+          <g tabindex="0" data-spotlight="marts" data-links="dw,etl,olap,bi" data-detail="Data Marts: Departmental subsets (Sales, Finance, HR). Dependent marts pull from EDW; independent from staging.">
+            <rect x="406" y="214" width="210" height="44" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+            <text x="511" y="233" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Data Marts</text>
+            <text x="511" y="249" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">SALES · HR · FINANCE</text>
+          </g>
+
+          <!-- Bottom Tier: ETL Staging -->
+          <g tabindex="0" data-spotlight="etl" data-links="src,dw,marts,meta,mgmt" data-detail="Data Staging (ETL): Workspace for Extract, Clean, Transform, Integrate, Load, and Refresh. Never queried directly by end users.">
+            <rect x="30" y="280" width="250" height="44" rx="3" fill="#fff4ee" stroke="#f35815" stroke-width="1.6"/>
+            <text x="155" y="299" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Staging Area (ETL)</text>
+            <text x="155" y="315" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#f35815">EXTRACT · CLEAN · LOAD</text>
+          </g>
+
+          <!-- Bottom Tier: Sources -->
+          <g tabindex="0" data-spotlight="src" data-links="etl,meta" data-detail="Source Data: Production OLTP DBs, ERP/CRM, flat files/CSV, legacy mainframes, external feeds, and archived data.">
+            <rect x="340" y="280" width="354" height="44" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+            <text x="517" y="299" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Operational DBs &amp; External Sources</text>
+            <text x="517" y="315" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">OLTP · ERP · CRM · FLAT FILES · WEB</text>
+          </g>
+
+          <!-- Right Pillar: Metadata & Mgmt -->
+          <g tabindex="0" data-spotlight="meta" data-links="query,analysis,olap,dw,etl,src" data-detail="Metadata Repository: 'Data about data' — schemas, lineage, ETL mappings, refresh logs, business definitions. Spans ALL tiers.">
+            <rect x="730" y="14" width="136" height="154" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+            <text x="798" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#059669">ALL TIERS</text>
+            <text x="798" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111111">Metadata</text>
+            <text x="798" y="90" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111111">Repository</text>
+            <text x="798" y="118" text-anchor="middle" font-size="11" fill="#3f3f46">Operational</text>
+            <text x="798" y="134" text-anchor="middle" font-size="11" fill="#3f3f46">ETL / Mapping</text>
+            <text x="798" y="150" text-anchor="middle" font-size="11" fill="#3f3f46">End-User</text>
+          </g>
+          <g tabindex="0" data-spotlight="mgmt" data-links="dw,etl,olap" data-detail="Management &amp; Control: Orchestrates ETL scheduling, monitoring, security/access, backup/recovery, and data quality audits.">
+            <rect x="730" y="186" width="136" height="154" rx="4" fill="#f9f9f8" stroke="#111111" stroke-width="1.6"/>
+            <text x="798" y="214" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">GOVERNANCE</text>
+            <text x="798" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">Management</text>
+            <text x="798" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#111111">&amp; Control</text>
+            <text x="798" y="290" text-anchor="middle" font-size="11" fill="#3f3f46">Monitoring</text>
+            <text x="798" y="306" text-anchor="middle" font-size="11" fill="#3f3f46">Security / Admin</text>
+            <text x="798" y="322" text-anchor="middle" font-size="11" fill="#3f3f46">Backup &amp; Refresh</text>
+          </g>
+
+          <!-- Connectors -->
+          <line data-edge="src,etl" x1="340" y1="302" x2="282" y2="302" stroke="#f35815" stroke-width="1.6" marker-end="url(#f1-arr-o)"/>
+          <path data-edge="etl,dw" d="M 155 280 L 155 268 L 210 268 L 210 260" fill="none" stroke="#f35815" stroke-width="1.6" marker-end="url(#f1-arr-o)"/>
+          <line data-edge="dw,marts" x1="360" y1="236" x2="404" y2="236" stroke="#111111" stroke-width="1.5" marker-end="url(#f1-arr)"/>
+          <line data-edge="dw,olap" x1="260" y1="214" x2="260" y2="164" stroke="#111111" stroke-width="1.5" marker-end="url(#f1-arr)"/>
+          <line data-edge="marts,olap" x1="480" y1="214" x2="480" y2="164" stroke="#111111" stroke-width="1.5" marker-end="url(#f1-arr)"/>
+          <line data-edge="olap,query" x1="200" y1="128" x2="106" y2="78" stroke="#2563eb" stroke-width="1.4" marker-end="url(#f1-arr-b)"/>
+          <line data-edge="olap,analysis" x1="300" y1="128" x2="278" y2="78" stroke="#2563eb" stroke-width="1.4" marker-end="url(#f1-arr-b)"/>
+          <line data-edge="olap,mining" x1="420" y1="128" x2="450" y2="78" stroke="#2563eb" stroke-width="1.4" marker-end="url(#f1-arr-b)"/>
+          <line data-edge="olap,bi" x1="520" y1="128" x2="618" y2="78" stroke="#2563eb" stroke-width="1.4" marker-end="url(#f1-arr-b)"/>
+          <line data-edge="meta,olap" x1="730" y1="145" x2="572" y2="145" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line data-edge="mgmt,dw" x1="730" y1="236" x2="618" y2="236" stroke="#71717a" stroke-width="1.2" stroke-dasharray="3 3"/>
+        </g>
+      </svg>
+    </div>
+    <div class="fig-readout" id="f1-readout">Hover or tab onto any component to see its exam definition and interactions.</div>
+    <figcaption><strong>Exam tip:</strong> If asked for "Architecture of DW" or "Three-Tier Architecture", draw the 3 horizontal tiers stacked vertically plus the Metadata &amp; Monitoring side pillars. Label ROLAP/MOLAP in the middle tier for full marks.</figcaption>
+  </figure>
+
+  <h3>Metadata in the Data Warehouse</h3>
+  <div class="three-col">
+    <div class="card">
+      <div class="card-k">Type 1 · Operational</div>
+      <div class="card-t">Operational Metadata</div>
+      <p>Describes source systems: data structures, field lengths, data types, ownership, extraction history, and refresh frequency.</p>
+    </div>
+    <div class="card">
+      <div class="card-k">Type 2 · Technical / ETL</div>
+      <div class="card-t">Extraction &amp; Transformation</div>
+      <p>Tracks source-to-target mappings, cleansing/business rules, aggregation formulas, default values, and data lineage/audit logs.</p>
+    </div>
+    <div class="card">
+      <div class="card-k">Type 3 · Business</div>
+      <div class="card-t">End-User Metadata</div>
+      <p>Navigational map of the DW in plain business language — glossary, KPI definitions, hierarchies, predefined queries &amp; reports.</p>
+    </div>
+  </div>
+
+  <h3>Data Pre-processing &amp; ETL Process <span class="pyq-badge hi">3/3 PAPERS</span></h3>
+  <p class="sec-intro">Raw operational data is dirty (incomplete, noisy, inconsistent). ETL (Extract, Transform, Load) moves data through pre-processing inside the staging area before loading into the DW.</p>
+
+  <figure tabindex="0" id="fig-02">
+    <div class="fig-bar">
+      <span><span class="fig-num">FIG 02</span> &nbsp;ETL Pipeline &amp; Data Pre-processing Stages</span>
+      <span class="fig-bar-r">
+        <span>AMBIENT FLOW</span>
+        <button type="button" class="fig-expand" aria-label="Expand figure 2">Expand ⤢</button>
+      </span>
+    </div>
+    <div class="fig-canvas">
+      <svg class="svg-wide" viewBox="0 0 880 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ETL pipeline showing Extract, Transform, and Load">
+        <defs>
+          <marker id="f2-arr-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#f35815"/>
+          </marker>
+          <marker id="f2-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#111111"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, sans-serif">
+          <!-- Stage 1: Extract -->
+          <rect x="20" y="28" width="168" height="136" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+          <text x="34" y="50" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">STAGE 1</text>
+          <text x="34" y="70" font-size="14" font-weight="700" fill="#111111">Extract</text>
+          <text x="34" y="94" font-size="11.5" fill="#3f3f46">• Full extraction</text>
+          <text x="34" y="112" font-size="11.5" fill="#3f3f46">• Incremental (CDC)</text>
+          <text x="34" y="130" font-size="11.5" fill="#3f3f46">• Timestamps / logs</text>
+          <text x="34" y="148" font-size="11.5" fill="#3f3f46">• DBs, APIs, CSV</text>
+
+          <line x1="188" y1="96" x2="226" y2="96" stroke="#f35815" stroke-width="2" class="flow-anim" marker-end="url(#f2-arr-o)"/>
+
+          <!-- Stage 2: Transform (Pre-processing) -->
+          <rect x="230" y="18" width="420" height="156" rx="4" fill="#fff4ee" stroke="#f35815" stroke-width="1.8"/>
+          <text x="246" y="40" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f35815">STAGE 2 · STAGING AREA (PRE-PROCESSING)</text>
+          <text x="246" y="60" font-size="14" font-weight="700" fill="#111111">Transform</text>
+
+          <rect x="246" y="72" width="186" height="40" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+          <text x="256" y="89" font-size="11.5" font-weight="700" fill="#111111">1. Data Cleaning</text>
+          <text x="256" y="104" font-size="11" fill="#3f3f46">Nulls, noise, dedup</text>
+
+          <rect x="448" y="72" width="186" height="40" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+          <text x="458" y="89" font-size="11.5" font-weight="700" fill="#111111">2. Data Integration</text>
+          <text x="458" y="104" font-size="11" fill="#3f3f46">Schema &amp; entity merge</text>
+
+          <rect x="246" y="122" width="186" height="40" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+          <text x="256" y="139" font-size="11.5" font-weight="700" fill="#111111">3. Transformation</text>
+          <text x="256" y="154" font-size="11" fill="#3f3f46">Normalize, aggregate</text>
+
+          <rect x="448" y="122" width="186" height="40" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+          <text x="458" y="139" font-size="11.5" font-weight="700" fill="#111111">4. Data Reduction</text>
+          <text x="458" y="154" font-size="11" fill="#3f3f46">PCA, sampling, binning</text>
+
+          <line x1="650" y1="96" x2="688" y2="96" stroke="#f35815" stroke-width="2" class="flow-anim" marker-end="url(#f2-arr-o)"/>
+
+          <!-- Stage 3: Load -->
+          <rect x="692" y="28" width="168" height="136" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="706" y="50" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#059669">STAGE 3</text>
+          <text x="706" y="70" font-size="14" font-weight="700" fill="#111111">Load &amp; Refresh</text>
+          <text x="706" y="94" font-size="11.5" fill="#3f3f46">• Initial load (all)</text>
+          <text x="706" y="112" font-size="11.5" fill="#3f3f46">• Incremental load</text>
+          <text x="706" y="130" font-size="11.5" fill="#3f3f46">• Full refresh</text>
+          <text x="706" y="148" font-size="11.5" fill="#3f3f46">• Surrogate keys</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><strong>ETL vs ELT:</strong> Traditional DW transforms in staging before loading (ETL). Modern cloud warehouses (Snowflake, BigQuery) often load raw data first and transform inside using SQL (ELT).</figcaption>
+  </figure>
+
+  <div class="matrix-wrap">
+    <table class="spec">
+      <thead>
+        <tr><th>Pre-processing Step</th><th>Problem Solved</th><th>Core Techniques (Write 3–4 in Exam)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Data Cleaning</strong> <span class="pyq-badge">Dec'25</span></td><td>Missing values, noisy/random errors, duplicates, outliers, inconsistent codes</td><td><strong>Missing:</strong> ignore tuple, fill constant, mean/median, regression/tree prediction. <strong>Noise:</strong> binning (by mean/median/boundaries), regression, clustering. <strong>Dedup:</strong> record linkage, standardization.</td></tr>
+        <tr><td><strong>Data Integration</strong> <span class="pyq-badge">Mid'25</span></td><td>Schema mismatch (<code>cust_id</code> vs <code>c_no</code>), duplicate entities, unit conflicts (USD vs INR)</td><td>Entity identification (via metadata), redundancy check (<strong>correlation / chi-square</strong>), value conflict resolution.</td></tr>
+        <tr><td><strong>Data Transformation</strong> <span class="pyq-badge">Mid'25</span></td><td>Different scales, raw granular strings unusable by analytics/ML</td><td><strong>Smoothing</strong> (binning), <strong>Aggregation</strong> (daily→monthly), <strong>Generalization</strong> (age→youth/senior), <strong>Normalization</strong> (Min-Max, Z-score, decimal scaling), <strong>Attribute construction</strong> (e.g., <code>BMI</code> from height/weight), surrogate key assignment, encoding.</td></tr>
+        <tr><td><strong>Data Reduction</strong></td><td>Huge volume slows mining &amp; queries</td><td>Dimensionality reduction (PCA, wavelet, attribute subset), numerosity reduction (sampling, histograms, clustering), discretization.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">ETL Tools <span class="pyq-badge">Mid'25 · Dec'24</span></div>
+      <div class="card-t">Popular ETL Tools &amp; Core Functions</div>
+      <ul class="tight">
+        <li><strong>Tools:</strong> Informatica PowerCenter, Talend Open Studio, Microsoft SSIS, IBM InfoSphere DataStage, Apache NiFi / Airflow, AWS Glue, Pentaho (PDI).</li>
+        <li><strong>Functions:</strong> Connectors to diverse sources, visual mapping/transformation, CDC (change data capture), job scheduling, error handling/logging, parallel bulk loading, metadata/lineage tracking.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">Cleaning Tools <span class="pyq-badge">Dec'25 5M</span></div>
+      <div class="card-t">Data Cleaning Tools (Name Any 2+)</div>
+      <ul class="tight">
+        <li><strong>OpenRefine</strong> (open-source; messy tabular clustering/faceting).</li>
+        <li><strong>Trifacta Wrangler / Alteryx</strong> (visual profiling &amp; cleansing).</li>
+        <li><strong>Talend Data Quality</strong> &amp; <strong>Informatica Data Quality (IDQ)</strong>.</li>
+        <li><strong>IBM InfoSphere QualityStage</strong>, <strong>DataLadder</strong>, <strong>TIBCO Clarity</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Defining Business Requirements &amp; Information Packages <span class="pyq-badge">Dec'25 3.5M</span></h3>
+  <p class="sec-intro">Unlike OLTP (process-driven), DW requirements are <strong>information-driven</strong>. <strong>Dimensional analysis</strong> identifies the <em>business dimensions</em> (how users slice numbers: Time, Product, Store) and <em>facts/metrics</em> (what they measure: Revenue, Qty). <strong>Information Packages</strong> (Ponniah) capture these in one clean grid before schema design.</p>
+
+  <div class="matrix-wrap ink">
+    <table class="infopkg">
+      <thead>
+        <tr class="ip-head"><td colspan="4">INFORMATION PACKAGE DIAGRAM — RETAIL SALES (EXAMPLE)</td></tr>
+        <tr><th>Time</th><th>Product</th><th>Store / Location</th><th>Promotion</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Year</td><td>Department</td><td>Country</td><td>Promo Type</td></tr>
+        <tr><td>Quarter</td><td>Category</td><td>Region / State</td><td>Media Channel</td></tr>
+        <tr><td>Month</td><td>Brand</td><td>City</td><td>Campaign</td></tr>
+        <tr><td>Week / Day <em>(lowest)</em></td><td>SKU / Item <em>(lowest)</em></td><td>Store ID <em>(lowest)</em></td><td>Promo Code <em>(lowest)</em></td></tr>
+        <tr class="ip-facts"><td colspan="4"><strong>KEY FACTS (METRICS):</strong> &nbsp;Units Sold · Gross Revenue ($) · Discount Amount · Net Profit · Cost of Goods</td></tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <span><strong>Columns</strong> = Business Dimensions</span>
+      <span><strong>Rows</strong> = Dimension Hierarchies (roll-up/drill-down paths)</span>
+      <span><strong>Bottom</strong> = Numeric Facts</span>
+      <span><strong>Also note:</strong> Grain, history (5 yrs), refresh (daily)</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">Gathering Methods</div>
+      <div class="card-t">5 Requirements Gathering Methods</div>
+      <ul class="tight">
+        <li><strong>Interviews (1-on-1):</strong> Best for executives; deep insights, reveals KPIs.</li>
+        <li><strong>JAD (Joint Application Dev):</strong> Facilitated group workshop; resolves cross-dept conflicts fast.</li>
+        <li><strong>Questionnaires / Surveys:</strong> Reaches many geographically dispersed users; low depth.</li>
+        <li><strong>Review of Existing Docs:</strong> Inspect current reports, spreadsheets, source schemas.</li>
+        <li><strong>Prototyping:</strong> Build a quick mock dashboard so users clarify "what I really want."</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">Scope &amp; Content</div>
+      <div class="card-t">Requirements Definition Document</div>
+      <ul class="tight">
+        <li><strong>Scope:</strong> Subject areas included/excluded, business objectives, target user groups, data history depth, project boundaries &amp; constraints.</li>
+        <li><strong>Content:</strong> Source data profiles, Information Packages (dimensions, hierarchies, metrics), data refresh frequency, security/privacy rules, latency &amp; query SLA targets, acceptance criteria.</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="deep-dive">
+    <summary>PYQ Bonus · Normalization vs. Denormalization (Dec'24 Q1c) &amp; DW Challenges/Remedies (Dec'24 Q1d)</summary>
+    <div class="dd-body">
+      <p><strong>Normalization vs. Denormalization:</strong></p>
+      <ul class="tight">
+        <li><strong>Normalization (1NF→3NF):</strong> Splits tables to eliminate redundancy &amp; update/insert/delete anomalies. <em>Example:</em> Separating <code>Order(order_id, cust_id)</code> and <code>Customer(cust_id, name, city)</code>. Best for <strong>OLTP</strong>; slower complex reads due to many joins.</li>
+        <li><strong>Denormalization:</strong> Intentionally combines tables (adds controlled redundancy) to cut joins and accelerate analytical queries. <em>Example:</em> Storing <code>city, state, country</code> all inside one <code>Dim_Store</code> table in a Star Schema. Best for <strong>OLAP/DW</strong>.</li>
+      </ul>
+      <p style="margin-top:8px;"><strong>DW Implementation Challenges &amp; Remedies:</strong></p>
+      <ul class="tight">
+        <li><strong>Poor Data Quality</strong> → Automated data profiling, strict ETL cleansing, data governance.</li>
+        <li><strong>Unclear / Shifting Requirements</strong> → JAD sessions, Information Packages, iterative prototyping.</li>
+        <li><strong>High Cost &amp; Long Timelines</strong> → Start bottom-up/incrementally with 1 high-value data mart.</li>
+        <li><strong>Data Integration &amp; Silos</strong> → Conformed dimensions, unified enterprise metadata, master data mgmt (MDM).</li>
+        <li><strong>Performance Degradation at Scale</strong> → Partitioning, bitmap/join indexes, aggregate fact tables, caching.</li>
+        <li><strong>Security &amp; User Adoption</strong> → Role-based access control (RBAC), encryption, executive sponsorship &amp; training.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ===================================================================== -->
+  <!-- UNIT 2                                                                -->
+  <!-- ===================================================================== -->
+  <h2 id="u2">2. Dimensional Modeling, Schemas &amp; OLAP <span class="h2-tag">Unit 2 · 12.5 Marks</span></h2>
+  <p class="sec-intro">Dimensional modeling optimizes data for <strong>fast read queries and intuitive business navigation</strong> (not storage compactness). It arranges data into central numeric <strong>Fact Tables</strong> surrounded by descriptive <strong>Dimension Tables</strong>.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">Principles &amp; Objectives</div>
+      <div class="card-t">Why Dimensional Modeling?</div>
+      <ul class="tight">
+        <li><strong>Predictable, standard framework:</strong> BI tools &amp; SQL optimizers handle simple star joins effortlessly.</li>
+        <li><strong>High query performance:</strong> Fewer joins (1 hop from fact to dim) beats 15-table 3NF ER schemas.</li>
+        <li><strong>Intuitive for business users:</strong> Mirrors how executives think ("Sales <em>by</em> Region <em>by</em> Quarter").</li>
+        <li><strong>Resilient to change:</strong> Adding a new dimension attribute or fact doesn't break existing queries.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">Requirements → Data Design</div>
+      <div class="card-t">Kimball's 4-Step Design Process</div>
+      <ul class="tight">
+        <li><strong>1. Choose business process:</strong> e.g., retail sales, manufacturing output, orders (one Information Package).</li>
+        <li><strong>2. Declare the grain:</strong> What does <em>one row</em> in the fact table represent? (e.g., 1 SKU per store per day).</li>
+        <li><strong>3. Identify dimensions:</strong> The "who, what, where, when, why" columns (Time, Product, Store, Promo).</li>
+        <li><strong>4. Identify facts:</strong> Numeric measures at that exact grain (additive, semi-additive, non-additive).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Fact &amp; Dimension Tables + Sneaky Exam Concepts <span class="pyq-badge hi">Dec'25 · Mid'25</span></h3>
+  <div class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-k">Core · Deep &amp; Narrow</div>
+      <div class="kpi-v">Fact Table</div>
+      <p class="kpi-s">Millions of rows, few columns. Holds <strong>numeric measurements</strong> (qty, sales) + <strong>foreign keys (FKs)</strong> pointing to dimensions (composite PK). <em>Types:</em> Additive (sales), Semi-additive (balance), Non-additive (unit price/ratio).</p>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">Core · Shallow &amp; Wide</div>
+      <div class="kpi-v">Dimension Table</div>
+      <p class="kpi-s">Fewer rows, many textual/descriptive attributes (used for <code>WHERE</code>, <code>GROUP BY</code>, labels). Uses integer <strong>surrogate keys</strong>. Contains <strong>hierarchies</strong> (Day→Month→Quarter→Year).</p>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">Dec'25 Q1c · 5M</div>
+      <div class="kpi-v">Factless Fact Table</div>
+      <p class="kpi-s">A fact table with <strong>no numeric measure</strong> — only FKs! Records an <em>event occurrence</em> (student attendance: Date, Student, Course) or <em>coverage</em> (which products were on promo but didn't sell). Sometimes adds a dummy <code>count = 1</code>.</p>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">Dec'25 Q5c · 3.5M</div>
+      <div class="kpi-v">Aggregate Fact Table</div>
+      <p class="kpi-s">Pre-computed summary of base atomic facts (e.g., <code>Monthly_Sales_Fact</code> summed from daily rows). Cuts query latency by 10–1000× at the cost of extra storage and ETL refresh time.</p>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">Dec'25 Q1h · 5M</div>
+      <div class="kpi-v">Conformed Dimensions</div>
+      <p class="kpi-s">Dimensions with identical keys, column names, and definitions <strong>shared across multiple fact tables / data marts</strong> (e.g., one master <code>Dim_Date</code> or <code>Dim_Customer</code>). Enables consistent drill-across queries (Kimball Bus).</p>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">Dec'25 Q2b · 5M</div>
+      <div class="kpi-v">Data Granularity</div>
+      <p class="kpi-s">Level of detail stored. <strong>Fine/Low grain</strong> = every receipt line (high storage, answers any query). <strong>Coarse/High grain</strong> = monthly totals (tiny, fast, can't drill down). <strong>Dual-level grain:</strong> store both atomic + summaries.</p>
+    </div>
+  </div>
+
+  <h3>Multidimensional Schemas: Star, Snowflake &amp; Fact Constellation <span class="pyq-badge hi">3/3 PAPERS</span></h3>
+  <p class="sec-intro">Compare the three canonical schemas side by side. Note how join depth increases from Star (1 hop) to Snowflake (2+ hops), while Fact Constellation shares conformed dimensions across multiple fact tables.</p>
+
+  <figure tabindex="0" id="fig-03">
+    <div class="fig-bar">
+      <span><span class="fig-num">FIG 03</span> &nbsp;Star Schema vs. Snowflake Schema vs. Fact Constellation (Galaxy)</span>
+      <span class="fig-bar-r">
+        <span>STATIC TOPOLOGY</span>
+        <button type="button" class="fig-expand" aria-label="Expand figure 3">Expand ⤢</button>
+      </span>
+    </div>
+    <div class="fig-canvas">
+      <svg class="svg-wide" viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of Star, Snowflake, and Fact Constellation schemas">
+        <defs>
+          <marker id="f3-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#111111"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, sans-serif">
+          <!-- Panel dividers -->
+          <line x1="286" y1="12" x2="286" y2="288" stroke="#d4d4d8" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="576" y1="12" x2="576" y2="288" stroke="#d4d4d8" stroke-width="1" stroke-dasharray="4 3"/>
+
+          <!-- PANEL 1: STAR SCHEMA -->
+          <text x="143" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#f35815">1 · STAR SCHEMA</text>
+          <text x="143" y="44" text-anchor="middle" font-size="11" fill="#71717a">Denormalized · 1 join hop</text>
+
+          <!-- Center Fact -->
+          <rect x="88" y="116" width="110" height="72" rx="3" fill="#fff4ee" stroke="#f35815" stroke-width="1.8"/>
+          <text x="143" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">FACT_SALES</text>
+          <line x1="94" y1="142" x2="192" y2="142" stroke="#f35815" stroke-width="0.8"/>
+          <text x="96" y="156" font-family="JetBrains Mono, monospace" font-size="11" fill="#3f3f46">FK keys (4)</text>
+          <text x="96" y="170" font-family="JetBrains Mono, monospace" font-size="11" fill="#111111">units, rev</text>
+          <text x="96" y="182" font-family="JetBrains Mono, monospace" font-size="11" fill="#111111">profit</text>
+
+          <!-- 4 Dims -->
+          <rect x="93" y="58" width="100" height="32" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+          <text x="143" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">DIM_TIME</text>
+
+          <rect x="93" y="216" width="100" height="32" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+          <text x="143" y="236" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">DIM_STORE</text>
+
+          <rect x="8" y="136" width="64" height="32" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+          <text x="40" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">PROD</text>
+
+          <rect x="214" y="136" width="64" height="32" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+          <text x="246" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">CUST</text>
+
+          <line x1="143" y1="90" x2="143" y2="116" stroke="#111111" stroke-width="1.3"/>
+          <line x1="143" y1="188" x2="143" y2="216" stroke="#111111" stroke-width="1.3"/>
+          <line x1="72" y1="152" x2="88" y2="152" stroke="#111111" stroke-width="1.3"/>
+          <line x1="198" y1="152" x2="214" y2="152" stroke="#111111" stroke-width="1.3"/>
+
+          <text x="143" y="274" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">Fastest reads · Recommended</text>
+
+          <!-- PANEL 2: SNOWFLAKE SCHEMA -->
+          <text x="431" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb">2 · SNOWFLAKE SCHEMA</text>
+          <text x="431" y="44" text-anchor="middle" font-size="11" fill="#71717a">Normalized dims · 2+ joins</text>
+
+          <rect x="381" y="122" width="100" height="58" rx="3" fill="#fff4ee" stroke="#f35815" stroke-width="1.8"/>
+          <text x="431" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">FACT_SALES</text>
+          <text x="431" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#3f3f46">FKs + qty</text>
+
+          <!-- Left branch normalized -->
+          <rect x="300" y="102" width="66" height="28" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+          <text x="333" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">PROD</text>
+          <rect x="300" y="60" width="66" height="26" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="333" y="77" text-anchor="middle" font-size="11" fill="#111111">BRAND</text>
+          <rect x="300" y="148" width="66" height="26" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="333" y="165" text-anchor="middle" font-size="11" fill="#111111">CAT</text>
+
+          <!-- Bottom branch normalized -->
+          <rect x="386" y="202" width="90" height="28" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+          <text x="431" y="220" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">STORE</text>
+          <rect x="320" y="242" width="68" height="24" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="354" y="258" text-anchor="middle" font-size="11" fill="#111111">CITY</text>
+          <rect x="472" y="242" width="76" height="24" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="510" y="258" text-anchor="middle" font-size="11" fill="#111111">REGION</text>
+
+          <!-- Right dim -->
+          <rect x="498" y="102" width="66" height="28" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+          <text x="531" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">TIME</text>
+          <rect x="498" y="60" width="66" height="26" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+          <text x="531" y="77" text-anchor="middle" font-size="11" fill="#111111">MONTH</text>
+
+          <line x1="366" y1="116" x2="381" y2="136" stroke="#111111" stroke-width="1.3"/>
+          <line x1="333" y1="86" x2="333" y2="102" stroke="#2563eb" stroke-width="1.2"/>
+          <line x1="333" y1="130" x2="333" y2="148" stroke="#2563eb" stroke-width="1.2"/>
+          <line x1="431" y1="180" x2="431" y2="202" stroke="#111111" stroke-width="1.3"/>
+          <line x1="406" y1="230" x2="370" y2="242" stroke="#2563eb" stroke-width="1.2"/>
+          <line x1="456" y1="230" x2="492" y2="242" stroke="#2563eb" stroke-width="1.2"/>
+          <line x1="481" y1="136" x2="498" y2="116" stroke="#111111" stroke-width="1.3"/>
+          <line x1="531" y1="86" x2="531" y2="102" stroke="#2563eb" stroke-width="1.2"/>
+
+          <text x="431" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">Less space · Slower joins</text>
+
+          <!-- PANEL 3: FACT CONSTELLATION -->
+          <text x="728" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#059669">3 · FACT CONSTELLATION</text>
+          <text x="728" y="44" text-anchor="middle" font-size="11" fill="#71717a">Galaxy · Multiple fact tables</text>
+
+          <!-- 2 Fact tables -->
+          <rect x="594" y="122" width="104" height="58" rx="3" fill="#fff4ee" stroke="#f35815" stroke-width="1.8"/>
+          <text x="646" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">FACT_SALES</text>
+          <text x="646" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#3f3f46">qty, rev</text>
+
+          <rect x="758" y="122" width="106" height="58" rx="3" fill="#fff4ee" stroke="#f35815" stroke-width="1.8"/>
+          <text x="811" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">FACT_SHIP</text>
+          <text x="811" y="164" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#3f3f46">cost, wt</text>
+
+          <!-- Shared (conformed) dims -->
+          <rect x="676" y="64" width="104" height="30" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="728" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">DIM_TIME *</text>
+
+          <rect x="676" y="208" width="104" height="30" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="728" y="227" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">DIM_PROD *</text>
+
+          <!-- Exclusive dims -->
+          <rect x="598" y="208" width="66" height="30" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+          <text x="631" y="227" text-anchor="middle" font-size="11" fill="#111111">STORE</text>
+
+          <rect x="794" y="208" width="70" height="30" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+          <text x="829" y="227" text-anchor="middle" font-size="11" fill="#111111">SHIPPER</text>
+
+          <line x1="646" y1="122" x2="704" y2="94" stroke="#059669" stroke-width="1.4"/>
+          <line x1="811" y1="122" x2="752" y2="94" stroke="#059669" stroke-width="1.4"/>
+          <line x1="646" y1="180" x2="704" y2="208" stroke="#059669" stroke-width="1.4"/>
+          <line x1="811" y1="180" x2="752" y2="208" stroke="#059669" stroke-width="1.4"/>
+          <line x1="631" y1="180" x2="631" y2="208" stroke="#111111" stroke-width="1.2"/>
+          <line x1="829" y1="180" x2="829" y2="208" stroke="#111111" stroke-width="1.2"/>
+
+          <text x="728" y="274" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">* Conformed (shared) dims</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><strong>Why is snowflaking generally NOT recommended? (Dec'25 Q1f · 5M):</strong> (1) Extra multi-table joins slow down read queries. (2) Dimension tables are already tiny (&lt;5% of DW size), so storage savings are negligible. (3) Harder for end users to browse and write SQL. (4) Breaks bitmap-join index simplicity. <em>(Only snowflake when a dimension is huge/sparse or strictly requires a sub-level shared key.)</em></figcaption>
+  </figure>
+
+  <div class="matrix-wrap">
+    <table class="spec">
+      <thead>
+        <tr><th>Criteria</th><th>Star Schema</th><th>Snowflake Schema</th><th>Fact Constellation (Galaxy)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Fact Tables</strong></td><td>1 central fact table</td><td>1 central fact table</td><td>2+ fact tables</td></tr>
+        <tr><td><strong>Dimensions</strong></td><td>Denormalized (flat)</td><td>Normalized into sub-dimensions</td><td>Shared (conformed) + exclusive dims</td></tr>
+        <tr><td><strong>Query Speed / Joins</strong></td><td>Fastest (minimal joins)</td><td>Slower (extra foreign-key joins)</td><td>Moderate–complex (cross-fact joins)</td></tr>
+        <tr><td><strong>Redundancy / Space</strong></td><td>Higher (negligible in dims)</td><td>Low (saves dim storage)</td><td>Low across shared dims</td></tr>
+        <tr><td><strong>Best For</strong></td><td>Data marts, single subject</td><td>Strict storage, complex hierarchies</td><td>Large enterprise DW, multiple processes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="deep-dive">
+    <summary>PYQ Solved (Dec'25 Q4a · 7M) · Manufacturing Company STAR Schema</summary>
+    <div class="dd-body">
+      <p><strong>Prompt:</strong> Track production quantities along <em>product, time, parts used, and production facility</em>. State assumptions.</p>
+      <ul class="tight">
+        <li><strong>Assumptions:</strong> (1) Grain = 1 row per product per part-batch per facility per day. (2) Surrogate integer keys used for all dimensions. (3) Multiple parts can be consumed to build one finished product unit.</li>
+        <li><strong>FACT_PRODUCTION (center):</strong> <code>time_key (FK)</code>, <code>product_key (FK)</code>, <code>part_key (FK)</code>, <code>facility_key (FK)</code> | <em>Measures:</em> <code>qty_produced</code>, <code>qty_defective</code>, <code>parts_qty_used</code>, <code>production_cost</code>, <code>labor_hours</code>.</li>
+        <li><strong>DIM_PRODUCT:</strong> <code>product_key (PK)</code>, <code>product_id</code>, <code>name</code>, <code>category</code>, <code>model</code>, <code>unit_price</code>.</li>
+        <li><strong>DIM_TIME:</strong> <code>time_key (PK)</code>, <code>date</code>, <code>shift</code>, <code>day</code>, <code>week</code>, <code>month</code>, <code>quarter</code>, <code>year</code>.</li>
+        <li><strong>DIM_PARTS:</strong> <code>part_key (PK)</code>, <code>part_code</code>, <code>part_name</code>, <code>supplier</code>, <code>material_type</code>, <code>unit_cost</code>.</li>
+        <li><strong>DIM_FACILITY:</strong> <code>facility_key (PK)</code>, <code>plant_name</code>, <code>line_no</code>, <code>city</code>, <code>state</code>, <code>country</code>, <code>capacity</code>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h3>OLAP: Demand, Characteristics (FASMI) &amp; Hypercubes <span class="pyq-badge hi">Dec'25 · Dec'24</span></h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">Demand &amp; Limitations of Others</div>
+      <div class="card-t">Why OLAP? (vs SQL &amp; Spreadsheets)</div>
+      <ul class="tight">
+        <li><strong>Relational SQL limits:</strong> Clumsy multi-dimensional cross-tabs, slow <code>GROUP BY</code> on billions of rows, poor hierarchy navigation.</li>
+        <li><strong>Spreadsheet limits:</strong> Stuck in 2D grids, row limits, manual copy-paste errors, no shared security or live scale.</li>
+        <li><strong>Static reports:</strong> Can't interactively slice, pivot, or follow a sudden "why did Q3 drop?" hunch.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">Dec'25 Q4b · 4M</div>
+      <div class="card-t">Why NOT Feed OLAP Directly from OLTP?</div>
+      <ul class="tight">
+        <li><strong>Performance hit:</strong> Heavy scans/locks degrade live customer transactions.</li>
+        <li><strong>Dirty &amp; inconsistent data:</strong> No ETL cleaning, dedup, or unit alignment.</li>
+        <li><strong>No history:</strong> OLTP holds only current state; overwrites past values.</li>
+        <li><strong>Schema mismatch:</strong> 3NF ER model ≠ multidimensional cube/star layout.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <strong>FASMI — 5 OLAP Characteristics (Nigel Pendse):</strong>
+    <strong>F</strong>ast (most queries &lt; 5 sec) ·
+    <strong>A</strong>nalysis (rich business/statistical logic without coding) ·
+    <strong>S</strong>hared (multi-user security, concurrency) ·
+    <strong>M</strong>ultidimensional (conceptual cube + hierarchies) ·
+    <strong>I</strong>nformation (all needed data &amp; derived metrics regardless of volume).
+    <br/><strong>Hypercube (Dec'25 Q5b · 3M):</strong> A generalization of a 3D cube to <strong>N dimensions (N &gt; 3)</strong> (e.g., Time × Product × Store × Promo × Customer). Each cell stores a fact/measure. <em>Challenge:</em> <strong>Sparsity</strong> (most cells are empty because every store doesn't sell every SKU every day) — handled via compression/sparse-array indexing.
+  </div>
+
+  <h3>OLAP Operations Interactive Stepper <span class="pyq-badge hi">3/3 PAPERS</span></h3>
+  <p class="sec-intro">Click tabs, press <code>Play</code>, or use <code>←</code>/<code>→</code> when the figure is focused. Base cube is <code>3D: Location × Product × Time</code>.</p>
+
+  <figure tabindex="0" id="fig-04">
+    <div class="fig-bar">
+      <span><span class="fig-num">FIG 04</span> &nbsp;The 5 Core OLAP Operations on a Sales Cube</span>
+      <span class="fig-bar-r">
+        <span>STEPPER · CLICK TABS OR ←/→</span>
+        <button type="button" class="fig-expand" aria-label="Expand figure 4">Expand ⤢</button>
+      </span>
+    </div>
+    <div class="stepper" role="tablist" aria-label="OLAP operations">
+      <button type="button" class="step-btn active" aria-pressed="true"><span class="step-t">01 · BASE</span><span class="step-l">3D Sales Cube</span></button>
+      <button type="button" class="step-btn" aria-pressed="false"><span class="step-t">02 · ROLL-UP</span><span class="step-l">Aggregate Up</span></button>
+      <button type="button" class="step-btn" aria-pressed="false"><span class="step-t">03 · DRILL-DOWN</span><span class="step-l">Zoom In Detail</span></button>
+      <button type="button" class="step-btn" aria-pressed="false"><span class="step-t">04 · SLICE</span><span class="step-l">Fix 1 Dim → 2D</span></button>
+      <button type="button" class="step-btn" aria-pressed="false"><span class="step-t">05 · DICE</span><span class="step-l">Sub-Cube Filter</span></button>
+      <button type="button" class="step-btn" aria-pressed="false"><span class="step-t">06 · PIVOT</span><span class="step-l">Rotate Axes</span></button>
+    </div>
+    <div class="fig-canvas">
+      <svg id="svg-f4" class="svg-wide morph" viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive OLAP cube operations diagram">
+        <defs>
+          <marker id="f4-arr-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#f35815"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, sans-serif">
+          <!-- LEFT: Source 3D-ish Cube (2 front layers: Q1 front, Q2 back) -->
+          <text x="170" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">SOURCE CUBE (TIME × LOC × PROD)</text>
+
+          <!-- Back slice Q2 -->
+          <g id="f4-q2">
+            <polygon points="108,48 258,48 258,158 108,158" fill="#f4f4f2" stroke="#111111" stroke-width="1.2"/>
+            <text x="266" y="72" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">Q2</text>
+          </g>
+          <!-- Depth edges -->
+          <line x1="76" y1="80" x2="108" y2="48" stroke="#111111" stroke-width="1.2"/>
+          <line x1="226" y1="80" x2="258" y2="48" stroke="#111111" stroke-width="1.2"/>
+          <line x1="226" y1="190" x2="258" y2="158" stroke="#111111" stroke-width="1.2"/>
+
+          <!-- Front slice Q1 (2x2 grid: Delhi/Mumbai x Phone/Laptop) -->
+          <g id="f4-q1">
+            <rect id="f4-c00" x="76" y="80" width="75" height="55" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+            <text x="113" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111111">40</text>
+
+            <rect id="f4-c01" x="151" y="80" width="75" height="55" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+            <text x="188" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111111">60</text>
+
+            <rect id="f4-c10" x="76" y="135" width="75" height="55" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+            <text x="113" y="167" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111111">30</text>
+
+            <rect id="f4-c11" x="151" y="135" width="75" height="55" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+            <text x="188" y="167" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111111">50</text>
+          </g>
+
+          <!-- Source labels -->
+          <text x="113" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">Phone</text>
+          <text x="188" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#111111">Laptop</text>
+          <text x="68" y="112" text-anchor="end" font-size="11" font-weight="600" fill="#111111">Delhi</text>
+          <text x="68" y="167" text-anchor="end" font-size="11" font-weight="600" fill="#111111">Mumbai</text>
+          <text x="234" y="106" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f35815">Q1</text>
+
+          <!-- Middle Operation Arrow -->
+          <line x1="304" y1="132" x2="412" y2="132" stroke="#f35815" stroke-width="2" marker-end="url(#f4-arr-o)"/>
+          <rect x="308" y="98" width="98" height="24" rx="2" fill="#fff4ee" stroke="#f35815" stroke-width="1"/>
+          <text id="f4-op-badge" x="357" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f35815">IDENTITY</text>
+          <text id="f4-op-sub" x="357" y="152" text-anchor="middle" font-size="11" fill="#3f3f46">3D → 3D</text>
+
+          <!-- RIGHT: Result Output Box -->
+          <text id="f4-res-title" x="646" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f35815">RESULT VIEW (Q1 + Q2 FULL)</text>
+          <rect x="436" y="42" width="420" height="176" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+
+          <!-- Dynamic result grid (3x3 persistent slots) -->
+          <rect x="454" y="58" width="110" height="32" fill="#f4f4f2" stroke="#d4d4d8"/>
+          <text id="f4-rh" x="509" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">LOC \ PROD</text>
+
+          <rect x="564" y="58" width="136" height="32" fill="#f4f4f2" stroke="#d4d4d8"/>
+          <text id="f4-ch1" x="632" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Phone</text>
+
+          <rect x="700" y="58" width="138" height="32" fill="#f4f4f2" stroke="#d4d4d8"/>
+          <text id="f4-ch2" x="769" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Laptop</text>
+
+          <rect x="454" y="90" width="110" height="44" fill="#f9f9f8" stroke="#d4d4d8"/>
+          <text id="f4-r1l" x="509" y="116" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">Delhi</text>
+          <rect id="f4-rb11" x="564" y="90" width="136" height="44" fill="#ffffff" stroke="#d4d4d8"/>
+          <text id="f4-rv11" x="632" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111111">40 (Q1) · 45 (Q2)</text>
+          <rect id="f4-rb12" x="700" y="90" width="138" height="44" fill="#ffffff" stroke="#d4d4d8"/>
+          <text id="f4-rv12" x="769" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111111">60 (Q1) · 70 (Q2)</text>
+
+          <rect x="454" y="134" width="110" height="44" fill="#f9f9f8" stroke="#d4d4d8"/>
+          <text id="f4-r2l" x="509" y="160" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">Mumbai</text>
+          <rect id="f4-rb21" x="564" y="134" width="136" height="44" fill="#ffffff" stroke="#d4d4d8"/>
+          <text id="f4-rv21" x="632" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111111">30 (Q1) · 35 (Q2)</text>
+          <rect id="f4-rb22" x="700" y="134" width="138" height="44" fill="#ffffff" stroke="#d4d4d8"/>
+          <text id="f4-rv22" x="769" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111111">50 (Q1) · 55 (Q2)</text>
+
+          <text id="f4-note" x="646" y="202" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#059669">All 3 dimensions active: 2 × 2 × 2 = 8 cells</text>
+        </g>
+      </svg>
+    </div>
+    <div class="step-readout">
+      <div class="desc" id="f4-desc"><span class="tag">[BASE]</span> Initial 3D cube holding Q1 &amp; Q2 sales across 2 cities and 2 products.</div>
+      <div class="step-nav">
+        <button type="button" data-prev>← Prev</button>
+        <button type="button" data-play aria-pressed="false">Play</button>
+        <button type="button" data-next>Next →</button>
+      </div>
+    </div>
+    <figcaption>Mnemonic: <code>R-D-S-D-P</code> — <strong>R</strong>oll-up (zoom out), <strong>D</strong>rill-down (zoom in), <strong>S</strong>lice (fix 1 dim), <strong>D</strong>ice (filter 2+ dims), <strong>P</strong>ivot (rotate axes). Notice Drill-down requires finer atomic data (or adding a new dim).</figcaption>
+  </figure>
+
+  <h3>OLAP Models: MOLAP vs. ROLAP vs. HOLAP vs. DOLAP</h3>
+  <div class="matrix-wrap ink">
+    <table class="spec">
+      <thead>
+        <tr><th>Feature</th><th>MOLAP (Multidimensional)</th><th>ROLAP (Relational)</th><th>HOLAP (Hybrid)</th><th>DOLAP (Desktop)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Storage</strong></td><td>Proprietary multi-dim arrays (cubes)</td><td>Standard RDBMS (Star/Snowflake)</td><td>Summaries in MOLAP; detail in ROLAP</td><td>Small pre-built cube downloaded to client PC</td></tr>
+        <tr><td><strong>Query Speed</strong></td><td><strong>Fastest</strong> (pre-computed cells)</td><td>Slower (dynamic SQL joins)</td><td>Fast summaries, normal drill-down</td><td>Fast locally (offline-capable)</td></tr>
+        <tr><td><strong>Data Scalability</strong></td><td>Limited (GBs–few TBs)</td><td><strong>Highest</strong> (TBs–PBs, RDBMS scale)</td><td>High (best of both)</td><td>Very small (MBs–few GBs)</td></tr>
+        <tr><td><strong>Data Sparsity</strong></td><td>Suffers from sparse cube bloat</td><td>Handles sparsity efficiently</td><td>Balanced</td><td>Low (filtered subset)</td></tr>
+        <tr><td><strong>Data Freshness</strong></td><td>Delayed (cube rebuild/process)</td><td>Near real-time / fresh</td><td>Mixed</td><td>Static until re-downloaded</td></tr>
+        <tr><td><strong>Examples</strong></td><td>Oracle Essbase, Cognos TM1</td><td>MicroStrategy, SAP BW (SQL)</td><td>MS SSAS (HOLAP mode)</td><td>Tableau Extracts, Excel PowerPivot</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="card-k">Implementation</div>
+      <div class="card-t">OLAP Considerations</div>
+      <p>Pick right model (MOLAP/ROLAP/HOLAP), plan pre-aggregation vs disk budget, manage cube refresh windows, enforce role-based security, index for drill-down, handle sparsity, and keep metadata synchronized.</p>
+    </div>
+    <div class="card">
+      <div class="card-k">Query &amp; Reporting + EIS <span class="pyq-badge">Mid'25 5M</span></div>
+      <div class="card-t">Q&amp;R &amp; Executive Info Systems</div>
+      <p><strong>Q&amp;R:</strong> Canned, parameterized, and ad-hoc reports. <strong>EIS:</strong> Dashboard system for senior execs (KPIs, trend charts, exception alerts, drill-down). <strong>DW boosts EIS</strong> with clean, unified, historical data (single source of truth) without slowing OLTP.</p>
+    </div>
+    <div class="card">
+      <div class="card-k">Strategy</div>
+      <div class="card-t">DW &amp; Business Strategy</div>
+      <p>Drives competitive advantage via 360° customer view (CRM), churn reduction, cross-selling, supply-chain optimization, faster market response, cost cutting, and evidence-based executive planning.</p>
+    </div>
+  </div>
+
+  <details class="deep-dive">
+    <summary>Reference · Codd's 12 OLAP Rules (Grouped for Quick Recall) &amp; SCD Types 1–3</summary>
+    <div class="dd-body">
+      <p><strong>Codd's 12 OLAP Rules (1993) — 4 quick groups:</strong></p>
+      <ul class="tight">
+        <li><strong>View &amp; Access:</strong> (1) Multidimensional conceptual view, (2) Transparency (hides storage/SQL), (3) Accessibility (unified access across heterogeneous sources), (4) Consistent reporting performance (even as dims grow).</li>
+        <li><strong>Architecture:</strong> (5) Client-server architecture, (6) Generic dimensionality (every dim equal in structure/capability), (7) Dynamic sparse matrix handling, (8) Multi-user support (concurrency/security).</li>
+        <li><strong>Analysis:</strong> (9) Unrestricted cross-dimensional operations, (10) Intuitive data manipulation (direct pivot/drill on cells), (11) Flexible reporting, (12) Unlimited dimensions &amp; aggregation levels.</li>
+      </ul>
+      <p style="margin-top:8px;"><strong>Slowly Changing Dimensions (SCD) — quick bonus:</strong> <strong>Type 1:</strong> Overwrite old value (no history). <strong>Type 2:</strong> Insert new row with effective dates &amp; <code>is_current</code> flag (full history — most common). <strong>Type 3:</strong> Add <code>prev_value</code> column (keeps 1 prior value).</p>
+    </div>
+  </details>
+
+  <!-- ===================================================================== -->
+  <!-- UNIT 3                                                                -->
+  <!-- ===================================================================== -->
+  <h2 id="u3">3. Data Mining, KDD, Classification &amp; Prediction <span class="h2-tag">Unit 3 · 12.5 Marks</span></h2>
+  <p class="sec-intro"><strong>Data Mining</strong> is the <em>non-trivial process of extracting implicit, previously unknown, valid, and potentially useful patterns or knowledge</em> from large datasets. Unlike OLAP (which tests <em>your</em> hypothesis), Data Mining <strong>discovers</strong> hidden hypotheses automatically.</p>
+
+  <div class="two-col">
+    <div class="matrix-wrap" style="margin:0;">
+      <table class="spec">
+        <thead><tr><th>Aspect</th><th>OLAP <span class="pyq-badge">Dec'25 5M</span></th><th>Data Mining</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Approach</strong></td><td>Verification (top-down, user asks)</td><td>Discovery (bottom-up, algo finds)</td></tr>
+          <tr><td><strong>Orientation</strong></td><td>Descriptive — "What happened?"</td><td>Predictive/exploratory — "Why / What next?"</td></tr>
+          <tr><td><strong>Output</strong></td><td>Aggregated sums, slices, charts</td><td>Rules, trees, clusters, probabilities</td></tr>
+          <tr><td><strong>Example</strong></td><td>"Total sales in Q3 for Delhi?"</td><td>"Which customers will churn next month?"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="matrix-wrap" style="margin:0;">
+      <table class="spec">
+        <thead><tr><th>Aspect</th><th>Classification <span class="pyq-badge">Dec'24 5M</span></th><th>Clustering</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Learning</strong></td><td><strong>Supervised</strong> (labeled training data)</td><td><strong>Unsupervised</strong> (no class labels)</td></tr>
+          <tr><td><strong>Classes</strong></td><td>Predefined / known beforehand</td><td>Discovered automatically by similarity</td></tr>
+          <tr><td><strong>Goal</strong></td><td>Predict label for new unseen items</td><td>Group similar items; separate dissimilar</td></tr>
+          <tr><td><strong>Algos</strong></td><td>Decision Tree, KNN, SVM, Naive Bayes</td><td>K-Means, DBSCAN, Hierarchical</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>The Knowledge Discovery Process (KDD) <span class="pyq-badge hi">Dec'25 · Dec'24</span></h3>
+  <p class="sec-intro">Data Mining is just <strong>one core step</strong> inside the broader, <strong>iterative</strong> KDD pipeline (Fayyad / Han &amp; Kamber). Always draw the feedback loop back to earlier stages if patterns aren't useful.</p>
+
+  <figure tabindex="0" id="fig-05">
+    <div class="fig-bar">
+      <span><span class="fig-num">FIG 05</span> &nbsp;The 7-Step Iterative KDD Process (Knowledge Discovery in Databases)</span>
+      <span class="fig-bar-r">
+        <span>AMBIENT PIPELINE</span>
+        <button type="button" class="fig-expand" aria-label="Expand figure 5">Expand ⤢</button>
+      </span>
+    </div>
+    <div class="fig-canvas">
+      <svg class="svg-wide" viewBox="0 0 880 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seven-step iterative KDD process">
+        <defs>
+          <marker id="f5-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#111111"/>
+          </marker>
+          <marker id="f5-arr-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#f35815"/>
+          </marker>
+          <marker id="f5-arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#059669"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, sans-serif">
+          <!-- 7 boxes across: each width=106, gap=17, start x=16 -->
+          <rect x="16" y="48" width="106" height="68" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="69" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">STEP 1</text>
+          <text x="69" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">Cleaning</text>
+          <text x="69" y="102" text-anchor="middle" font-size="11" fill="#3f3f46">Remove noise</text>
+
+          <rect x="139" y="48" width="106" height="68" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="192" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">STEP 2</text>
+          <text x="192" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">Integration</text>
+          <text x="192" y="102" text-anchor="middle" font-size="11" fill="#3f3f46">Merge sources</text>
+
+          <rect x="262" y="48" width="106" height="68" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="315" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">STEP 3</text>
+          <text x="315" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">Selection</text>
+          <text x="315" y="102" text-anchor="middle" font-size="11" fill="#3f3f46">Target subset</text>
+
+          <rect x="385" y="48" width="106" height="68" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="438" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">STEP 4</text>
+          <text x="438" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Transform</text>
+          <text x="438" y="102" text-anchor="middle" font-size="11" fill="#3f3f46">Scale &amp; agg</text>
+
+          <!-- Highlighted Step 5: Data Mining -->
+          <rect x="508" y="40" width="110" height="84" rx="4" fill="#fff4ee" stroke="#f35815" stroke-width="2"/>
+          <text x="563" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f35815">STEP 5 · CORE</text>
+          <text x="563" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111111">Data Mining</text>
+          <text x="563" y="99" text-anchor="middle" font-size="11" fill="#3f3f46">Extract patterns</text>
+          <text x="563" y="114" text-anchor="middle" font-size="11" fill="#f35815">ML / ARM / K-M</text>
+
+          <rect x="635" y="48" width="106" height="68" rx="3" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="688" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">STEP 6</text>
+          <text x="688" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">Evaluation</text>
+          <text x="688" y="102" text-anchor="middle" font-size="11" fill="#3f3f46">Interestingness</text>
+
+          <rect x="758" y="48" width="106" height="68" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="811" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#059669">STEP 7</text>
+          <text x="811" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Presentation</text>
+          <text x="811" y="102" text-anchor="middle" font-size="11" fill="#059669">Knowledge / UI</text>
+
+          <!-- Forward arrows -->
+          <line x1="122" y1="82" x2="137" y2="82" stroke="#111111" stroke-width="1.5" class="flow-anim" marker-end="url(#f5-arr)"/>
+          <line x1="245" y1="82" x2="260" y2="82" stroke="#111111" stroke-width="1.5" class="flow-anim" marker-end="url(#f5-arr)"/>
+          <line x1="368" y1="82" x2="383" y2="82" stroke="#111111" stroke-width="1.5" class="flow-anim" marker-end="url(#f5-arr)"/>
+          <line x1="491" y1="82" x2="506" y2="82" stroke="#f35815" stroke-width="1.6" class="flow-anim" marker-end="url(#f5-arr-o)"/>
+          <line x1="618" y1="82" x2="633" y2="82" stroke="#f35815" stroke-width="1.6" class="flow-anim" marker-end="url(#f5-arr-o)"/>
+          <line x1="741" y1="82" x2="756" y2="82" stroke="#059669" stroke-width="1.6" class="flow-anim" marker-end="url(#f5-arr-g)"/>
+
+          <!-- Top bracket: Pre-processing (1-4) -->
+          <path d="M 16 34 L 16 26 L 491 26 L 491 34" fill="none" stroke="#71717a" stroke-width="1.1"/>
+          <text x="253" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">DATA PREPARATION (~70–80% OF EFFORT)</text>
+
+          <!-- Bottom feedback loop -->
+          <path d="M 688 116 L 688 156 L 315 156 L 315 118" fill="none" stroke="#f35815" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#f5-arr-o)"/>
+          <text x="502" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#f35815">ITERATIVE FEEDBACK LOOP (if accuracy / interestingness is low)</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><strong>Example (Dec'24 Q6b · Bank Loan Default):</strong> (1) Clean null incomes &amp; negative ages → (2) Merge loan DB + credit bureau → (3) Select last 3 yrs' applicants → (4) Normalize income &amp; bin age → (5) Train Decision Tree → (6) Check accuracy/lift &amp; prune trivial rules → (7) Visualize risk rules in dashboard for loan officers.</figcaption>
+  </figure>
+
+  <h3>Business Context, Applications &amp; Benefits <span class="pyq-badge hi">Dec'25 · Dec'24</span></h3>
+  <div class="kpi-strip">
+    <div class="kpi-cell">
+      <div class="kpi-k">Business Context 1 · Dec'24</div>
+      <div class="kpi-v">Process Improvement</div>
+      <p class="kpi-s">Finds bottlenecks, defect root causes, and equipment failure patterns. <em>Ex:</em> Predictive maintenance on factory machines, hospital wait-time optimization, fraud-check automation.</p>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">Business Context 2 · Dec'24</div>
+      <div class="kpi-v">Research Tool</div>
+      <p class="kpi-s">Uncovers non-obvious correlations in massive scientific/R&amp;D datasets without pre-set hypotheses. <em>Ex:</em> Drug discovery, genomics/DNA sequencing, astronomy sky surveys, climate modeling.</p>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-k">Business Context 3 · Dec'24</div>
+      <div class="kpi-v">Marketing</div>
+      <p class="kpi-s">Customer segmentation (clustering), market basket cross-selling, churn prediction, targeted campaign response, dynamic pricing, and customer lifetime value (CLV).</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">Applications <span class="pyq-badge">Dec'25 · Dec'24</span></div>
+      <div class="card-t">Major Real-World Applications</div>
+      <ul class="tight">
+        <li><strong>Banking/Finance:</strong> Credit scoring, loan default, credit-card fraud, AML.</li>
+        <li><strong>Retail/E-Commerce:</strong> Market basket analysis, recommendations, inventory demand.</li>
+        <li><strong>Telecom:</strong> Churn prediction, call-detail fraud, network fault prediction.</li>
+        <li><strong>Healthcare:</strong> Disease diagnosis, treatment effectiveness, insurance fraud.</li>
+        <li><strong>Cybersecurity / Web:</strong> Intrusion detection, spam filtering, clickstream mining.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">Benefits <span class="pyq-badge">Dec'25 5M</span></div>
+      <div class="card-t">Key Business Benefits</div>
+      <ul class="tight">
+        <li><strong>Higher ROI &amp; revenue:</strong> Targeted ads &amp; cross-sell beat mass spraying.</li>
+        <li><strong>Cost reduction:</strong> Early fraud/churn/defect detection stops leakage.</li>
+        <li><strong>Faster, automated decisions:</strong> Real-time credit approval &amp; alerts.</li>
+        <li><strong>Competitive edge:</strong> Spots emerging market trends before rivals.</li>
+        <li><strong>Better customer retention:</strong> Personalized offers before cancellation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Classification &amp; Prediction + Core Issues</h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">2-Step Supervised Process</div>
+      <div class="card-t">Classification vs. Prediction</div>
+      <ul class="tight">
+        <li><strong>Classification:</strong> Predicts <em>categorical / discrete</em> class labels (e.g., <code>Spam / Ham</code>, <code>Safe / Risky</code>).</li>
+        <li><strong>Prediction (Regression):</strong> Predicts <em>continuous / numerical</em> values (e.g., house price, next month's sales).</li>
+        <li><strong>Step 1 — Training (Model Construction):</strong> Classifier learns rules/model from labeled <em>training set</em>.</li>
+        <li><strong>Step 2 — Testing &amp; Usage:</strong> Evaluate on unseen <em>test set</em> (compute accuracy); if acceptable, deploy on new data.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">Syllabus Topic</div>
+      <div class="card-t">Issues Regarding Classification &amp; Prediction</div>
+      <ul class="tight">
+        <li><strong>Data Prep:</strong> Cleaning (noise/nulls), relevance/feature selection, normalization.</li>
+        <li><strong>Accuracy:</strong> % of test tuples correctly predicted (avoid overfitting &amp; underfitting!).</li>
+        <li><strong>Speed:</strong> Time to train (build) the model <em>and</em> time to classify new records.</li>
+        <li><strong>Robustness:</strong> Resisting noisy data and missing attribute values.</li>
+        <li><strong>Scalability:</strong> Handling huge disk-resident datasets efficiently.</li>
+        <li><strong>Interpretability:</strong> How easily humans understand the model (trees &gt; neural nets).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Decision Tree Induction vs. KNN Classification <span class="pyq-badge hi">Dec'25 · Dec'24</span></h3>
+  <p class="sec-intro"><strong>Decision Tree</strong> is an <em>eager learner</em> (builds a tree upfront during training, fast at test time). <strong>KNN</strong> is a <em>lazy learner</em> (stores all points, does zero training, computes distances at test time).</p>
+
+  <figure tabindex="0" id="fig-06">
+    <div class="fig-bar">
+      <span><span class="fig-num">FIG 06</span> &nbsp;Decision Tree (Eager Learner) vs. KNN (Lazy Learner)</span>
+      <span class="fig-bar-r">
+        <span>STATIC EXAMPLE</span>
+        <button type="button" class="fig-expand" aria-label="Expand figure 6">Expand ⤢</button>
+      </span>
+    </div>
+    <div class="fig-canvas">
+      <svg class="svg-wide" viewBox="0 0 880 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decision tree induction and KNN classification side by side">
+        <defs>
+          <marker id="f6-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#111111"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, sans-serif">
+          <line x1="452" y1="12" x2="452" y2="252" stroke="#d4d4d8" stroke-width="1" stroke-dasharray="4 3"/>
+
+          <!-- LEFT: DECISION TREE -->
+          <text x="226" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#f35815">DECISION TREE · "BUY LAPTOP?"</text>
+
+          <!-- Root -->
+          <rect x="172" y="42" width="108" height="32" rx="4" fill="#fff4ee" stroke="#f35815" stroke-width="1.8"/>
+          <text x="226" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">Age? (Root)</text>
+
+          <!-- Branches -->
+          <line x1="190" y1="74" x2="96" y2="122" stroke="#111111" stroke-width="1.3" marker-end="url(#f6-arr)"/>
+          <text x="128" y="96" font-size="11" fill="#3f3f46">Youth</text>
+
+          <line x1="226" y1="74" x2="226" y2="122" stroke="#111111" stroke-width="1.3" marker-end="url(#f6-arr)"/>
+          <text x="234" y="102" font-size="11" fill="#3f3f46">Mid</text>
+
+          <line x1="262" y1="74" x2="356" y2="122" stroke="#111111" stroke-width="1.3" marker-end="url(#f6-arr)"/>
+          <text x="316" y="96" font-size="11" fill="#3f3f46">Senior</text>
+
+          <!-- Level 2 -->
+          <rect x="48" y="124" width="96" height="30" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="96" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Student?</text>
+
+          <rect x="184" y="124" width="84" height="30" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="226" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">YES</text>
+
+          <rect x="308" y="124" width="96" height="30" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="356" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111111">Credit?</text>
+
+          <!-- Level 3 -->
+          <line x1="78" y1="154" x2="50" y2="196" stroke="#111111" stroke-width="1.2" marker-end="url(#f6-arr)"/>
+          <text x="46" y="178" font-size="11" fill="#3f3f46">No</text>
+          <rect x="18" y="198" width="64" height="26" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+          <text x="50" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">NO</text>
+
+          <line x1="114" y1="154" x2="142" y2="196" stroke="#111111" stroke-width="1.2" marker-end="url(#f6-arr)"/>
+          <text x="136" y="178" font-size="11" fill="#3f3f46">Yes</text>
+          <rect x="110" y="198" width="64" height="26" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+          <text x="142" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">YES</text>
+
+          <line x1="338" y1="154" x2="310" y2="196" stroke="#111111" stroke-width="1.2" marker-end="url(#f6-arr)"/>
+          <text x="296" y="178" font-size="11" fill="#3f3f46">Fair</text>
+          <rect x="278" y="198" width="64" height="26" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+          <text x="310" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">YES</text>
+
+          <line x1="374" y1="154" x2="402" y2="196" stroke="#111111" stroke-width="1.2" marker-end="url(#f6-arr)"/>
+          <text x="392" y="178" font-size="11" fill="#3f3f46">Exc.</text>
+          <rect x="370" y="198" width="64" height="26" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+          <text x="402" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">NO</text>
+
+          <text x="226" y="248" text-anchor="middle" font-size="11" fill="#71717a">Rect = attribute test · Pill = leaf class · Best split via Info Gain / Gini</text>
+
+          <!-- RIGHT: KNN -->
+          <text x="668" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#2563eb">KNN · K=3 VS K=5 MAJORITY VOTE</text>
+
+          <!-- Axes -->
+          <line x1="504" y1="220" x2="840" y2="220" stroke="#111111" stroke-width="1.3"/>
+          <line x1="504" y1="220" x2="504" y2="46" stroke="#111111" stroke-width="1.3"/>
+          <text x="838" y="236" text-anchor="end" font-size="11" fill="#71717a">Feature X₁</text>
+          <text x="494" y="54" text-anchor="end" font-size="11" fill="#71717a">X₂</text>
+
+          <!-- K=5 circle -->
+          <circle cx="668" cy="136" r="72" fill="#eff6ff" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <text x="746" y="92" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#2563eb">K=5 → Blue (3:2)</text>
+
+          <!-- K=3 circle -->
+          <circle cx="668" cy="136" r="42" fill="#fff4ee" fill-opacity="0.65" stroke="#f35815" stroke-width="1.6"/>
+          <text x="716" y="138" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f35815">K=3 → Orange (2:1)</text>
+
+          <!-- Points: Orange (Class A) -->
+          <circle cx="644" cy="122" r="6" fill="#f35815"/>
+          <circle cx="662" cy="166" r="6" fill="#f35815"/>
+          <circle cx="570" cy="182" r="6" fill="#f35815"/>
+          <circle cx="548" cy="150" r="6" fill="#f35815"/>
+
+          <!-- Points: Blue (Class B) -->
+          <circle cx="696" cy="118" r="6" fill="#2563eb"/>
+          <circle cx="614" cy="96" r="6" fill="#2563eb"/>
+          <circle cx="688" cy="192" r="6" fill="#2563eb"/>
+          <circle cx="606" cy="68" r="6" fill="#2563eb"/>
+
+          <!-- Query Point Q -->
+          <rect x="661" y="129" width="14" height="14" rx="2" fill="#111111"/>
+          <text x="668" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111111">Q?</text>
+
+          <text x="668" y="248" text-anchor="middle" font-size="11" fill="#71717a">Orange = Class A · Blue = Class B · Square = New query Q</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><strong>Decision Tree overfitting fix — Pruning:</strong> <em>Pre-pruning</em> halts splitting early (e.g., max depth, min gain). <em>Post-pruning</em> grows the full tree, then replaces noisy subtrees with leaves. <strong>KNN tip:</strong> Always normalize features first and pick an <strong>odd K</strong> (e.g., K ≈ √n) to avoid binary ties.</figcaption>
+  </figure>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">Decision Tree Induction</div>
+      <div class="card-t">Steps &amp; Splitting Algorithms</div>
+      <ul class="tight">
+        <li><strong>Algorithm (Greedy Top-Down):</strong> (1) Start with all rows at root. (2) If all rows share 1 class, return leaf. (3) Pick best attribute using <em>Attribute Selection Measure</em>. (4) Partition rows by attribute values and recurse.</li>
+        <li><strong>ID3:</strong> Uses <strong>Information Gain</strong> (biased toward multi-valued attributes).</li>
+        <li><strong>C4.5:</strong> Uses <strong>Gain Ratio</strong> (fixes ID3 bias; handles continuous &amp; missing values).</li>
+        <li><strong>CART:</strong> Uses <strong>Gini Index</strong> (always creates binary splits).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">KNN Algorithm · Dec'25 6M</div>
+      <div class="card-t">Steps + Pros &amp; Cons</div>
+      <ul class="tight">
+        <li><strong>Steps:</strong> (1) Choose <code>K</code> (e.g., 3 or 5). (2) Compute distance (Euclidean / Manhattan) from query <code>Q</code> to <em>every</em> training point. (3) Pick the <code>K</code> nearest points. (4) <strong>Classify:</strong> majority vote (<em>Regression:</em> average value).</li>
+        <li><strong>Pros:</strong> Simple, zero training time, handles non-linear boundaries naturally.</li>
+        <li><strong>Cons:</strong> Slow at prediction <code>O(n)</code>, high memory, sensitive to irrelevant features, unscaled axes, and bad <code>K</code> (small K = noisy, huge K = underfits).</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="deep-dive">
+    <summary>PYQ Quick Note (Dec'24 Q7 · 12.5M) · Other Classification Techniques</summary>
+    <div class="dd-body">
+      <ul class="tight">
+        <li><strong>Naive Bayes:</strong> Probabilistic classifier using Bayes' Theorem assuming features are conditionally independent. Fast, great for spam filtering &amp; text classification.</li>
+        <li><strong>Rule-Based Classifier:</strong> Uses human-readable <code>IF condition THEN class</code> rules (e.g., extracted from a decision tree or RIPPER/FOIL).</li>
+        <li><strong>Support Vector Machine (SVM):</strong> Finds the <em>maximum-margin hyperplane</em> separating classes; uses <em>kernel trick</em> for non-linear data.</li>
+        <li><strong>Bayesian Belief Networks (BBN):</strong> Directed acyclic graph (DAG) + conditional probability tables allowing dependencies between variables.</li>
+        <li><strong>Artificial Neural Networks (ANN):</strong> Layered weighted neurons trained via backpropagation (see Unit 4).</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ===================================================================== -->
+  <!-- UNIT 4                                                                -->
+  <!-- ===================================================================== -->
+  <h2 id="u4">4. Clustering, Outliers, ARM, GA &amp; Neural Networks <span class="h2-tag">Unit 4 · 12.5 Marks</span></h2>
+  <p class="sec-intro">Unit 4 shifts to <strong>unsupervised pattern discovery</strong> (clustering, outliers, link analysis, association rules), <strong>instance-based reasoning</strong> (MBR), and <strong>bio-inspired AI</strong> (Genetic Algorithms &amp; Neural Networks).</p>
+
+  <h3>Cluster Detection &amp; K-Means Algorithm <span class="pyq-badge hi">Dec'25 · Dec'24</span></h3>
+  <p class="sec-intro"><strong>Clustering</strong> partitions unlabeled data into groups with <strong>high intra-cluster similarity</strong> and <strong>low inter-cluster similarity</strong>. Main families: <strong>Partitioning</strong> (K-Means, K-Medoids), <strong>Hierarchical</strong> (AGNES/DIANA), <strong>Density-based</strong> (DBSCAN), and <strong>Grid-based</strong> (STING).</p>
+
+  <figure tabindex="0" id="fig-07">
+    <div class="fig-bar">
+      <span><span class="fig-num">FIG 07</span> &nbsp;K-Means Clustering (K = 2) Iteration Trace &amp; Outlier</span>
+      <span class="fig-bar-r">
+        <span>STATIC TRACE</span>
+        <button type="button" class="fig-expand" aria-label="Expand figure 7">Expand ⤢</button>
+      </span>
+    </div>
+    <div class="fig-canvas">
+      <svg class="svg-wide" viewBox="0 0 880 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step K-Means clustering trace">
+        <defs>
+          <marker id="f7-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 1.5L9 5L0 8.5z" fill="#111111"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, -apple-system, sans-serif">
+          <!-- 4 panels: width=192, gap=24, x = 18, 234, 450, 666 -->
+          <!-- P1: Init -->
+          <rect x="18" y="28" width="192" height="156" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="114" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">1 · INIT K CENTROIDS</text>
+          <circle cx="52" cy="70" r="5" fill="#71717a"/><circle cx="72" cy="88" r="5" fill="#71717a"/><circle cx="48" cy="108" r="5" fill="#71717a"/><circle cx="84" cy="64" r="5" fill="#71717a"/>
+          <circle cx="148" cy="134" r="5" fill="#71717a"/><circle cx="170" cy="150" r="5" fill="#71717a"/><circle cx="136" cy="158" r="5" fill="#71717a"/><circle cx="178" cy="126" r="5" fill="#71717a"/>
+          <circle cx="182" cy="52" r="5" fill="#71717a"/>
+          <!-- Initial centroids -->
+          <rect x="92" y="102" width="12" height="12" fill="#f35815" stroke="#111" stroke-width="1"/>
+          <rect x="118" y="114" width="12" height="12" fill="#2563eb" stroke="#111" stroke-width="1"/>
+          <text x="114" y="201" text-anchor="middle" font-size="11" fill="#3f3f46">Pick K=2 random seeds</text>
+
+          <line x1="210" y1="106" x2="231" y2="106" stroke="#111" stroke-width="1.4" marker-end="url(#f7-arr)"/>
+
+          <!-- P2: Assign -->
+          <rect x="234" y="28" width="192" height="156" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="330" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">2 · ASSIGN NEAREST</text>
+          <circle cx="268" cy="70" r="5" fill="#f35815"/><circle cx="288" cy="88" r="5" fill="#f35815"/><circle cx="264" cy="108" r="5" fill="#f35815"/><circle cx="300" cy="64" r="5" fill="#f35815"/>
+          <circle cx="364" cy="134" r="5" fill="#2563eb"/><circle cx="386" cy="150" r="5" fill="#2563eb"/><circle cx="352" cy="158" r="5" fill="#2563eb"/><circle cx="394" cy="126" r="5" fill="#2563eb"/>
+          <circle cx="398" cy="52" r="5" fill="#2563eb"/>
+          <rect x="308" y="102" width="12" height="12" fill="#f35815" stroke="#111" stroke-width="1"/>
+          <rect x="334" y="114" width="12" height="12" fill="#2563eb" stroke="#111" stroke-width="1"/>
+          <text x="330" y="201" text-anchor="middle" font-size="11" fill="#3f3f46">Min Euclidean distance</text>
+
+          <line x1="426" y1="106" x2="447" y2="106" stroke="#111" stroke-width="1.4" marker-end="url(#f7-arr)"/>
+
+          <!-- P3: Update -->
+          <rect x="450" y="28" width="192" height="156" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+          <text x="546" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">3 · UPDATE MEANS</text>
+          <circle cx="484" cy="70" r="5" fill="#f35815"/><circle cx="504" cy="88" r="5" fill="#f35815"/><circle cx="480" cy="108" r="5" fill="#f35815"/><circle cx="516" cy="64" r="5" fill="#f35815"/>
+          <circle cx="580" cy="134" r="5" fill="#2563eb"/><circle cx="602" cy="150" r="5" fill="#2563eb"/><circle cx="568" cy="158" r="5" fill="#2563eb"/><circle cx="610" cy="126" r="5" fill="#2563eb"/>
+          <circle cx="614" cy="52" r="5" fill="#2563eb"/>
+          <!-- Shift arrows -->
+          <line x1="530" y1="108" x2="498" y2="84" stroke="#f35815" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="556" y1="120" x2="590" y2="128" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="490" y="76" width="12" height="12" fill="#f35815" stroke="#111" stroke-width="1"/>
+          <rect x="586" y="122" width="12" height="12" fill="#2563eb" stroke="#111" stroke-width="1"/>
+          <text x="546" y="201" text-anchor="middle" font-size="11" fill="#3f3f46">Recompute cluster mean</text>
+
+          <line x1="642" y1="106" x2="663" y2="106" stroke="#111" stroke-width="1.4" marker-end="url(#f7-arr)"/>
+
+          <!-- P4: Converged + Outlier -->
+          <rect x="666" y="28" width="192" height="156" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="762" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#059669">4 · CONVERGED</text>
+          <ellipse cx="712" cy="82" rx="34" ry="34" fill="#fff4ee" stroke="#f35815" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <ellipse cx="806" cy="142" rx="36" ry="26" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <circle cx="700" cy="70" r="5" fill="#f35815"/><circle cx="720" cy="88" r="5" fill="#f35815"/><circle cx="696" cy="108" r="5" fill="#f35815"/><circle cx="732" cy="64" r="5" fill="#f35815"/>
+          <circle cx="796" cy="134" r="5" fill="#2563eb"/><circle cx="818" cy="150" r="5" fill="#2563eb"/><circle cx="784" cy="158" r="5" fill="#2563eb"/><circle cx="826" cy="126" r="5" fill="#2563eb"/>
+          <!-- Outlier -->
+          <circle cx="830" cy="52" r="5.5" fill="#dc2626" stroke="#111" stroke-width="1.2"/>
+          <text x="822" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#dc2626">Outlier!</text>
+          <rect x="706" y="76" width="12" height="12" fill="#f35815" stroke="#111" stroke-width="1"/>
+          <rect x="800" y="136" width="12" height="12" fill="#2563eb" stroke="#111" stroke-width="1"/>
+          <text x="762" y="201" text-anchor="middle" font-size="11" font-weight="600" fill="#059669">No reassignment → STOP</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><strong>Quick 1D Exam Example:</strong> Data <code>{2, 3, 4, 10, 11, 12}</code>, <code>K=2</code>, init <code>c₁=2, c₂=10</code> → Assign <code>C₁={2,3,4}, C₂={10,11,12}</code> → Update <code>c₁=3, c₂=11</code> → Re-assign: unchanged → <strong>Stop!</strong> (Objective: minimize SSE). <em>Cons:</em> Must specify K, sensitive to outliers &amp; random init, assumes spherical clusters.</figcaption>
+  </figure>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="card-k">Outlier Analysis <span class="pyq-badge">Dec'25 · Dec'24</span></div>
+      <div class="card-t">Outliers (Anomalies)</div>
+      <p>Data objects that deviate drastically from the rest (suspiciously generated by a different mechanism). <strong>Types:</strong> <em>Global</em> (₹5L swipe on ₹2k account), <em>Contextual</em> (35°C in Jan), <em>Collective</em> (burst of DDoS packets).</p>
+      <p><strong>Methods:</strong> Statistical (Z-score, IQR), Distance-based (KNN dist), Density-based (LOF), Deviation-based. <em>Apps:</em> Fraud, intrusion, sensor faults.</p>
+    </div>
+    <div class="card">
+      <div class="card-k">MBR · Dec'25 Q8a · 6M</div>
+      <div class="card-t">Memory-Based Reasoning</div>
+      <p><strong>Principle:</strong> Solves new problems by finding &amp; adapting similar <em>past cases</em> stored in memory (analogical reasoning; KNN is its core engine).</p>
+      <p><strong>3 Components:</strong> (1) Historical case DB, (2) <em>Distance function</em> (similarity metric), (3) <em>Combination function</em> (vote/average neighbors' answers). <em>Apps:</em> Fraud, helpdesk, medical diagnosis, direct mail.</p>
+    </div>
+    <div class="card">
+      <div class="card-k">Link Analysis · Dec'25 Q9b · 3M</div>
+      <div class="card-t">Graph / Link Analysis</div>
+      <p>Models entities as <strong>nodes</strong> (people, accounts, pages) and relationships as <strong>edges</strong> (calls, transfers, hyperlinks) to uncover hidden structures.</p>
+      <p><strong>Applications:</strong> (1) Fraud ring / AML detection, (2) Telecom call-graph &amp; churn analysis, (3) Web search ranking (PageRank/HITS), (4) Social network communities &amp; counter-terrorism.</p>
+    </div>
+  </div>
+
+  <h3>Association Rule Mining &amp; Market Basket Analysis <span class="pyq-badge hi">3/3 PAPERS</span></h3>
+  <p class="sec-intro">Finds frequent co-occurrence rules <code>X ⇒ Y</code> (where <code>X ∩ Y = ∅</code>) in transactional data — e.g., <em>"Customers who buy Diapers also buy Beer."</em> Test rules and thresholds live below.</p>
+
+  <figure tabindex="0" id="fig-08">
+    <div class="fig-bar">
+      <span><span class="fig-num">FIG 08</span> &nbsp;Association Rule Mining — Interactive Support, Confidence &amp; Lift Explorer</span>
+      <span class="fig-bar-r">
+        <span>SIMULATOR · 6 TRANSACTIONS</span>
+        <button type="button" class="fig-expand" aria-label="Expand figure 8">Expand ⤢</button>
+      </span>
+    </div>
+    <div class="sim-bar">
+      <span class="sim-group">
+        <strong>RULE:</strong>
+        <button type="button" class="sim-toggle" data-rule="0" aria-pressed="true">{Bread} ⇒ {Milk}</button>
+        <button type="button" class="sim-toggle" data-rule="1" aria-pressed="false">{Diaper} ⇒ {Beer}</button>
+        <button type="button" class="sim-toggle" data-rule="2" aria-pressed="false">{Milk} ⇒ {Eggs}</button>
+        <button type="button" class="sim-toggle" data-rule="3" aria-pressed="false">{Bread,Milk} ⇒ {Butter}</button>
+      </span>
+      <span class="sim-group">
+        <label for="sim-sup">min_sup: <strong id="lbl-sup">35%</strong></label>
+        <input id="sim-sup" type="range" min="15" max="80" step="5" value="35" />
+      </span>
+      <span class="sim-group">
+        <label for="sim-conf">min_conf: <strong id="lbl-conf">60%</strong></label>
+        <input id="sim-conf" type="range" min="20" max="100" step="5" value="60" />
+      </span>
+    </div>
+    <div class="fig-canvas">
+      <svg id="svg-f8" class="svg-wide morph" viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive association rule mining simulator">
+        <g font-family="Inter, -apple-system, sans-serif">
+          <!-- Left: 6 Transactions table -->
+          <text x="20" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#71717a">TRANSACTION DATABASE (N = 6)</text>
+          <rect x="20" y="34" width="380" height="24" fill="#f4f4f2" stroke="#111" stroke-width="1.2"/>
+          <text x="32" y="50" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111">TID</text>
+          <text x="86" y="50" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111">ITEMS BOUGHT</text>
+          <text x="352" y="50" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111">HIT</text>
+
+          <rect id="f8-t1" x="20" y="58" width="380" height="26" fill="#fff4ee" stroke="#d4d4d8"/><text x="32" y="75" font-family="JetBrains Mono, monospace" font-size="11" fill="#111">T1</text><text x="86" y="75" font-size="11.5" fill="#111">Bread, Milk, Butter</text><text id="f8-h1" x="352" y="75" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#059669">X+Y</text>
+          <rect id="f8-t2" x="20" y="84" width="380" height="26" fill="#ffffff" stroke="#d4d4d8"/><text x="32" y="101" font-family="JetBrains Mono, monospace" font-size="11" fill="#111">T2</text><text x="86" y="101" font-size="11.5" fill="#111">Bread, Diaper, Beer, Eggs</text><text id="f8-h2" x="352" y="101" font-family="JetBrains Mono, monospace" font-size="11" fill="#d97706">X</text>
+          <rect id="f8-t3" x="20" y="110" width="380" height="26" fill="#ffffff" stroke="#d4d4d8"/><text x="32" y="127" font-family="JetBrains Mono, monospace" font-size="11" fill="#111">T3</text><text x="86" y="127" font-size="11.5" fill="#111">Milk, Diaper, Beer, Cola</text><text id="f8-h3" x="352" y="127" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">—</text>
+          <rect id="f8-t4" x="20" y="136" width="380" height="26" fill="#fff4ee" stroke="#d4d4d8"/><text x="32" y="153" font-family="JetBrains Mono, monospace" font-size="11" fill="#111">T4</text><text x="86" y="153" font-size="11.5" fill="#111">Bread, Milk, Diaper, Beer</text><text id="f8-h4" x="352" y="153" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#059669">X+Y</text>
+          <rect id="f8-t5" x="20" y="162" width="380" height="26" fill="#fff4ee" stroke="#d4d4d8"/><text x="32" y="179" font-family="JetBrains Mono, monospace" font-size="11" fill="#111">T5</text><text x="86" y="179" font-size="11.5" fill="#111">Bread, Milk, Butter, Eggs</text><text id="f8-h5" x="352" y="179" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#059669">X+Y</text>
+          <rect id="f8-t6" x="20" y="188" width="380" height="26" fill="#ffffff" stroke="#d4d4d8"/><text x="32" y="205" font-family="JetBrains Mono, monospace" font-size="11" fill="#111">T6</text><text x="86" y="205" font-size="11.5" fill="#111">Diaper, Beer</text><text id="f8-h6" x="352" y="205" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">—</text>
+
+          <!-- Right: Live Metric Bars -->
+          <text id="f8-rtitle" x="434" y="24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f35815">RULE: {Bread} ⇒ {Milk}</text>
+          <rect x="434" y="34" width="424" height="180" rx="4" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+
+          <!-- Support bar -->
+          <text x="454" y="64" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#111">Support = count(X∪Y) / N</text>
+          <text id="f8-sup-val" x="838" y="64" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#059669">3/6 = 50.0%</text>
+          <rect x="454" y="72" width="384" height="14" rx="2" fill="#f4f4f2" stroke="#d4d4d8"/>
+          <rect id="f8-sup-bar" x="454" y="72" width="192" height="14" rx="2" fill="#059669"/>
+          <line id="f8-sup-thr" x1="588" y1="68" x2="588" y2="90" stroke="#111" stroke-width="2"/>
+
+          <!-- Confidence bar -->
+          <text x="454" y="114" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#111">Confidence = count(X∪Y) / count(X)</text>
+          <text id="f8-conf-val" x="838" y="114" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#059669">3/4 = 75.0%</text>
+          <rect x="454" y="122" width="384" height="14" rx="2" fill="#f4f4f2" stroke="#d4d4d8"/>
+          <rect id="f8-conf-bar" x="454" y="122" width="288" height="14" rx="2" fill="#059669"/>
+          <line id="f8-conf-thr" x1="684" y1="118" x2="684" y2="140" stroke="#111" stroke-width="2"/>
+
+          <!-- Lift + Verdict -->
+          <rect x="454" y="152" width="180" height="46" rx="3" fill="#f9f9f8" stroke="#d4d4d8"/>
+          <text x="466" y="170" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">LIFT = Conf / P(Y)</text>
+          <text id="f8-lift-val" x="466" y="189" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#111">1.13 (Positive)</text>
+
+          <rect id="f8-verd-box" x="648" y="152" width="190" height="46" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+          <text x="743" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#71717a">STRONG RULE?</text>
+          <text id="f8-verd-txt" x="743" y="189" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#059669">✓ PASS</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>A rule is <strong>strong</strong> iff <code>Support ≥ min_sup</code> <strong>AND</strong> <code>Confidence ≥ min_conf</code>. <strong>Lift:</strong> <code>&gt; 1</code> positive correlation, <code>= 1</code> independent, <code>&lt; 1</code> negative (substitutes).</figcaption>
+  </figure>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-k">Apriori Algorithm · Dec'24 12.5M</div>
+      <div class="card-t">Apriori &amp; Anti-Monotonicity</div>
+      <ul class="tight">
+        <li><strong>Apriori Property (Downward Closure):</strong> <em>All non-empty subsets of a frequent itemset must also be frequent.</em> (Conversely, if <code>{A}</code> is infrequent, prune all supersets like <code>{A,B}</code> without counting!)</li>
+        <li><strong>Step 1 (Find frequent itemsets):</strong> Generate candidates <code>Cₖ</code> (Join), prune those with infrequent subsets, scan DB to keep <code>Lₖ</code> with <code>sup ≥ min_sup</code>. Repeat until empty.</li>
+        <li><strong>Step 2 (Generate rules):</strong> From each <code>Lₖ</code>, emit <code>s ⇒ (Lₖ − s)</code> where <code>conf ≥ min_conf</code>.</li>
+        <li><strong>FP-Growth (faster alt):</strong> Compresses DB into an <strong>FP-Tree</strong> in just 2 scans — <em>no</em> candidate generation!</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-k">Bio-Inspired AI · Dec'25 Q1g · 5M</div>
+      <div class="card-t">Genetic Algorithms (GA) vs. Neural Networks (NN)</div>
+      <ul class="tight">
+        <li><strong>GA Loop (<code>I-F-S-C-M</code>):</strong> Init random <em>population</em> (chromosomes) → evaluate <em>Fitness</em> → <em>Selection</em> (survival of fittest) → <em>Crossover</em> (recombine genes) → <em>Mutation</em> (random flip) → repeat until optimal.</li>
+        <li><strong>NN Flow:</strong> <em>Input layer</em> → weighted <em>Hidden layer(s)</em> + bias + activation (ReLU/Sigmoid) → <em>Output layer</em>. Computes error &amp; updates weights via <strong>Backpropagation</strong>.</li>
+        <li><em>Apps:</em> GA = scheduling, feature selection, routing. NN = vision, speech, fraud, NLP.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="matrix-wrap">
+    <table class="spec">
+      <thead><tr><th>Basis</th><th>Genetic Algorithms (GA)</th><th>Artificial Neural Networks (ANN)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Inspiration</strong></td><td>Darwinian natural evolution &amp; genetics</td><td>Biological human brain (neurons &amp; synapses)</td></tr>
+        <tr><td><strong>Primary Task</strong></td><td>Global <strong>optimization</strong> &amp; search problems</td><td><strong>Pattern recognition</strong>, classification, regression</td></tr>
+        <tr><td><strong>Learning Style</strong></td><td>Derivative-free; evaluates fitness function</td><td>Gradient-based (backpropagation minimizes loss)</td></tr>
+        <tr><td><strong>Knowledge Rep.</strong></td><td>Chromosomes / binary or real-valued strings</td><td>Numeric weights &amp; biases across layered network</td></tr>
+        <tr><td><strong>Training Data</strong></td><td>Only needs a fitness function (no labeled set required)</td><td>Requires large labeled training datasets</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Data Mining Tools</h3>
+  <div class="matrix-wrap">
+    <table class="spec">
+      <thead><tr><th>Tool</th><th>License / Type</th><th>Best Known For (1-Liner)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Weka</strong></td><td>Open-source (Java)</td><td>Academic favorite; GUI + algorithms for classification, clustering, Apriori, visualization.</td></tr>
+        <tr><td><strong>RapidMiner</strong></td><td>Freemium / Enterprise</td><td>Drag-and-drop visual workflow studio for full ETL → ML → deployment lifecycle.</td></tr>
+        <tr><td><strong>KNIME</strong></td><td>Open-source</td><td>Modular node-based analytics platform; strong integration with Python, R, and Spark.</td></tr>
+        <tr><td><strong>Orange</strong></td><td>Open-source (Python)</td><td>Beginner-friendly visual widgets &amp; interactive data exploration/tree plots.</td></tr>
+        <tr><td><strong>SAS Enterprise Miner / IBM SPSS</strong></td><td>Commercial</td><td>Large-scale regulated enterprise mining (banking, telecom, healthcare).</td></tr>
+        <tr><td><strong>Python (scikit-learn) / R</strong></td><td>Open-source (Code)</td><td>Industry standard programmatic libraries for custom ML, stats, and deep learning.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: PYQ HEATMAP                                                -->
+  <!-- ===================================================================== -->
+  <h2 id="pyq">5. PYQ Frequency Heatmap &amp; Q1 Rapid-Fire <span class="h2-tag">3 Papers Analyzed</span></h2>
+  <p class="sec-intro">Topics appearing in 2–3 papers are your highest-ROI 30-minute morning revision targets. Note: Mid-Term only covers Units 1–2 (plus brief DM/ARM).</p>
+
+  <div class="matrix-wrap ink">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th class="c">Dec'24 (ET)</th>
+          <th class="c">Sep'25 (MT)</th>
+          <th class="c">Dec'25 (ET)</th>
+          <th class="mf">Priority / Must-Draw</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp"><td colspan="5">Tier 1 · Appeared in Every Paper (Must Know Cold)</td></tr>
+        <tr><td>Three-Tier DW Architecture</td><td class="c"><i class="dot t" title="12.5M"></i></td><td class="c"><i class="dot t" title="5M"></i></td><td class="c"><i class="dot t" title="5M"></i></td><td class="mf">Draw 3 tiers + Metadata (FIG 01)</td></tr>
+        <tr><td>ETL / Pre-processing / Tools</td><td class="c"><i class="dot t" title="12.5M"></i></td><td class="c"><i class="dot t" title="10M"></i></td><td class="c"><i class="dot t" title="9M"></i></td><td class="mf">Clean/Int/Trans/Red + 2 cleaning tools</td></tr>
+        <tr><td>Star / Snowflake / Constellation</td><td class="c"><i class="dot t" title="6M"></i></td><td class="c"><i class="dot t" title="5M"></i></td><td class="c"><i class="dot t" title="12M"></i></td><td class="mf">Practice drawing a Star from prompt!</td></tr>
+        <tr><td>OLAP Operations (R-D-S-D-P)</td><td class="c"><i class="dot t" title="12.5M"></i></td><td class="c"><i class="dot t" title="5M"></i></td><td class="c"><i class="dot t" title="6M"></i></td><td class="mf">3D cube + 1 example each (FIG 04)</td></tr>
+        <tr><td>Data Mining Def + Apps</td><td class="c"><i class="dot t" title="10M"></i></td><td class="c"><i class="dot y" title="2.5M"></i></td><td class="c"><i class="dot t" title="7.5M"></i></td><td class="mf">5 apps + 5 business benefits</td></tr>
+        <tr><td>Association Rule Mining / MBA</td><td class="c"><i class="dot t" title="12.5M"></i></td><td class="c"><i class="dot y" title="2.5M"></i></td><td class="c"><i class="dot t" title="9M"></i></td><td class="mf">Support, Conf, Apriori + basket ex.</td></tr>
+        <tr class="grp"><td colspan="5">Tier 2 · Repeated in Both End-Term Papers</td></tr>
+        <tr><td>OLTP vs. OLAP / DB vs. DW</td><td class="c"><i class="dot y" title="5M"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot y" title="5M"></i></td><td class="mf">8–10 row table</td></tr>
+        <tr><td>KDD Process (7 Steps)</td><td class="c"><i class="dot y" title="6.5M"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot y" title="6.5M"></i></td><td class="mf">Pipeline + feedback loop + loan ex.</td></tr>
+        <tr><td>K-Means Clustering</td><td class="c"><i class="dot y" title="12.5M"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot y" title="9.5M"></i></td><td class="mf">4 steps + 1D trace + cons</td></tr>
+        <tr><td>Outlier Analysis</td><td class="c"><i class="dot y" title="5M"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot y" title="2.5M"></i></td><td class="mf">3 types + 4 methods + fraud ex.</td></tr>
+        <tr><td>Classification (Tree / KNN)</td><td class="c"><i class="dot y" title="12.5M"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot y" title="11M"></i></td><td class="mf">Draw Buy-Laptop tree + K=3 vs K=5</td></tr>
+        <tr class="grp"><td colspan="5">Tier 3 · High-Value Rotation Topics (Due Next!)</td></tr>
+        <tr><td>MOLAP vs ROLAP vs DOLAP</td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot n"></i></td><td class="mf">Classic syllabus item — memorize table!</td></tr>
+        <tr><td>Information Packages &amp; JAD</td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot p" title="dims 3.5M"></i></td><td class="mf">Cols=dims, rows=hierarchies, bottom=facts</td></tr>
+        <tr><td>Codd's 12 OLAP Rules / Metadata</td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot n"></i></td><td class="mf">4 groups + 3 metadata types</td></tr>
+        <tr><td>MBR / Link Analysis / GA vs NN</td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot y" title="14M"></i></td><td class="mf">3 MBR parts; 4 link apps; GA vs NN</td></tr>
+        <tr><td>EIS + DW / Data Marts / Req.</td><td class="c"><i class="dot n"></i></td><td class="c"><i class="dot y" title="7.5M"></i></td><td class="c"><i class="dot n"></i></td><td class="mf">Inmon vs Kimball; DW boosts EIS</td></tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <span><i class="dot t"></i> Asked in 3/3 papers</span>
+      <span><i class="dot y"></i> Asked directly</span>
+      <span><i class="dot p"></i> Partial / related</span>
+      <span><i class="dot n"></i> Not asked (watch for rotation!)</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 6: FORMULAS & MNEMONICS                                       -->
+  <!-- ===================================================================== -->
+  <h2 id="formulas">6. One-Page Formula &amp; Mnemonic Cheat Sheet <span class="h2-tag">Last-Minute Scan</span></h2>
+
+  <div class="formula-grid">
+    <div class="f-card">
+      <div class="f-name">Min-Max Normalization</div>
+      <div class="f-eq">v' = (v − min) / (max − min) × (newMax − newMin) + newMin</div>
+      <div class="f-note">Usually scaled to [0, 1]. Preserves relationships; sensitive to outliers.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Z-Score Normalization</div>
+      <div class="f-eq">v' = (v − μ) / σ</div>
+      <div class="f-note">μ = mean, σ = std dev. Mean becomes 0, std becomes 1. Good for outliers.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Entropy (ID3)</div>
+      <div class="f-eq">Info(D) = − Σ pᵢ · log₂(pᵢ)</div>
+      <div class="f-note">0 = pure node (all 1 class); 1 = 50/50 split (max impurity for binary).</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Information Gain</div>
+      <div class="f-eq">Gain(A) = Info(D) − Σ (|Dⱼ|/|D|) · Info(Dⱼ)</div>
+      <div class="f-note">Pick attribute A with the HIGHEST Gain(A) to split on.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Gini Index (CART)</div>
+      <div class="f-eq">Gini(D) = 1 − Σ pᵢ²</div>
+      <div class="f-note">0 = pure; 0.5 = 50/50 binary. Pick split with LOWEST weighted Gini.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Euclidean &amp; Manhattan Distance</div>
+      <div class="f-eq">d₂ = √Σ(xᵢ − yᵢ)² &nbsp;|&nbsp; d₁ = Σ|xᵢ − yᵢ|</div>
+      <div class="f-note">Used in KNN, MBR, K-Means, and distance-based outlier detection.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">K-Means Objective (SSE)</div>
+      <div class="f-eq">SSE = Σᵢ Σₓ∈Cᵢ ‖x − μᵢ‖²</div>
+      <div class="f-note">New centroid μᵢ = (1/|Cᵢ|) Σₓ∈Cᵢ x. Minimize within-cluster variance.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Support (ARM)</div>
+      <div class="f-eq">Sup(X ⇒ Y) = count(X ∪ Y) / N = P(X ∪ Y)</div>
+      <div class="f-note">How frequently X and Y appear together across all N transactions.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Confidence &amp; Lift (ARM)</div>
+      <div class="f-eq">Conf = Sup(X∪Y) / Sup(X) &nbsp;|&nbsp; Lift = Conf / P(Y)</div>
+      <div class="f-note">Conf = P(Y|X). Lift &gt; 1 positive, = 1 independent, &lt; 1 negative.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Classifier Accuracy</div>
+      <div class="f-eq">Acc = (TP + TN) / (TP + TN + FP + FN)</div>
+      <div class="f-note">Precision = TP/(TP+FP) · Recall = TP/(TP+FN) · F1 = 2PR/(P+R).</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Mnemonics · DW &amp; OLAP</div>
+      <div class="f-eq">SITN · FASMI · R-D-S-D-P</div>
+      <div class="f-note">Inmon's 4 · OLAP 5 chars · Roll-up, Drill-down, Slice, Dice, Pivot.</div>
+    </div>
+    <div class="f-card">
+      <div class="f-name">Mnemonics · KDD &amp; GA</div>
+      <div class="f-eq">C-I-S-T-M-E-P · I-F-S-C-M</div>
+      <div class="f-note">Clean/Int/Sel/Trans/Mine/Eval/Pres · Init/Fit/Sel/Cross/Mutate.</div>
+    </div>
+  </div>
+
+  <div class="callout green">
+    <strong>3-HOUR EXAM PACING:</strong>
+    Q1 (5×5M = 25M): ~40 min (8 min/part, bullet points + 1 tiny example).
+    Q2–Q9 (4×12.5M = 50M): ~30 min each (always include 1 crisp labeled diagram + definition + numbered points + 1 real-world example).
+    Last 20 min: underline keywords, check you answered every sub-part (a/b/c).
+  </div>
+</article>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded figure">
+  <div class="lb-inner">
+    <button type="button" class="lb-close" id="lb-close">Close (Esc)</button>
+    <div id="lb-slot"></div>
+  </div>
+</div>
+
+<script>
+// 1. Pause SMIL animations when reduced motion is preferred
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('svg').forEach(s => { if (s.pauseAnimations) s.pauseAnimations(); });
+}
+
+// 2. Lightbox expand
+const lb = document.getElementById('lightbox');
+const lbSlot = document.getElementById('lb-slot');
+function closeLb() { lb.classList.remove('open'); lbSlot.innerHTML = ''; }
+document.querySelectorAll('.fig-expand').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const svg = btn.closest('figure')?.querySelector('.fig-canvas svg');
+    if (!svg) return;
+    lbSlot.innerHTML = '';
+    const clone = svg.cloneNode(true);
+    clone.removeAttribute('id');
+    lbSlot.appendChild(clone);
+    lb.classList.add('open');
+  });
+});
+document.getElementById('lb-close').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+
+// 3. Expand / Collapse all deep dives
+const toggleAllBtn = document.getElementById('toggle-all-dd');
+let allOpen = false;
+toggleAllBtn.addEventListener('click', () => {
+  allOpen = !allOpen;
+  document.querySelectorAll('details.deep-dive').forEach(d => { d.open = allOpen; });
+  toggleAllBtn.textContent = allOpen ? 'Collapse all deep dives' : 'Expand all deep dives';
+});
+
+// 4. Spotlight helper (FIG 01)
+function initSpotlight(svgEl, readoutEl) {
+  const nodes = [...svgEl.querySelectorAll('[data-spotlight]')];
+  const edges = [...svgEl.querySelectorAll('[data-edge]')];
+  const baseText = readoutEl ? readoutEl.textContent : '';
+  function clear() {
+    svgEl.classList.remove('has-spot');
+    nodes.forEach(n => n.classList.remove('spot-on'));
+    edges.forEach(e => e.classList.remove('spot-on'));
+    if (readoutEl) readoutEl.textContent = baseText;
+  }
+  function focus(node) {
+    const id = node.dataset.spotlight;
+    const links = new Set((node.dataset.links || '').split(',').filter(Boolean));
+    svgEl.classList.add('has-spot');
+    nodes.forEach(n => n.classList.toggle('spot-on', n.dataset.spotlight === id || links.has(n.dataset.spotlight)));
+    edges.forEach(e => e.classList.toggle('spot-on', (e.dataset.edge || '').split(',').includes(id)));
+    if (readoutEl && node.dataset.detail) readoutEl.textContent = node.dataset.detail;
+  }
+  nodes.forEach(n => {
+    n.addEventListener('mouseenter', () => focus(n));
+    n.addEventListener('mouseleave', clear);
+    n.addEventListener('focus', () => focus(n));
+    n.addEventListener('blur', clear);
+  });
+}
+initSpotlight(document.getElementById('svg-f1'), document.getElementById('f1-readout'));
+
+// 5. OLAP Stepper (FIG 04 — Persistent DOM)
+const F4_STEPS = [
+  {
+    badge: 'IDENTITY', sub: '3D → 3D', title: 'RESULT VIEW (Q1 + Q2 FULL)',
+    rh: 'LOC \\ PROD', ch1: 'Phone', ch2: 'Laptop',
+    r1l: 'Delhi', rv11: '40 (Q1) · 45 (Q2)', rv12: '60 (Q1) · 70 (Q2)',
+    r2l: 'Mumbai', rv21: '30 (Q1) · 35 (Q2)', rv22: '50 (Q1) · 55 (Q2)',
+    note: 'All 3 dimensions active: 2 × 2 × 2 = 8 cells',
+    q2Op: 1, cells: ['#fff', '#fff', '#fff', '#fff'],
+    desc: '<span class="tag">[BASE]</span> Initial 3D cube holding Q1 &amp; Q2 sales across 2 cities (Delhi, Mumbai) and 2 products (Phone, Laptop).'
+  },
+  {
+    badge: 'ROLL-UP', sub: 'City → Country', title: 'AGGREGATED UP (CITY → INDIA)',
+    rh: 'LOC \\ PROD', ch1: 'Phone', ch2: 'Laptop',
+    r1l: 'India (Q1)', rv11: '40 + 30 = 70', rv12: '60 + 50 = 110',
+    r2l: 'India (Q2)', rv21: '45 + 35 = 80', rv22: '70 + 55 = 125',
+    note: 'Climbs hierarchy (City → Country) OR drops a dimension',
+    q2Op: 1, cells: ['#fff4ee', '#fff4ee', '#fff4ee', '#fff4ee'],
+    desc: '<span class="tag">[ROLL-UP]</span> Summarizes (zooms out) by climbing a concept hierarchy (e.g., City → Country, or Q1+Q2 → Year) or removing a dimension.'
+  },
+  {
+    badge: 'DRILL-DOWN', sub: 'Q1 → Jan/Feb/Mar', title: 'SPLIT DETAIL (Q1 → MONTHS)',
+    rh: 'DELHI \\ PROD', ch1: 'Phone (40)', ch2: 'Laptop (60)',
+    r1l: 'Jan / Feb', rv11: '12  /  14', rv12: '18  /  20',
+    r2l: 'Mar (rem)', rv21: '14', rv22: '22',
+    note: 'Steps down hierarchy (Quarter → Month) for finer grain',
+    q2Op: 0.2, cells: ['#eff6ff', '#eff6ff', '#fff', '#fff'],
+    desc: '<span class="tag">[DRILL-DOWN]</span> Opposite of roll-up — zooms into finer detail by stepping down a hierarchy (Quarter → Month → Day) or introducing a new dimension.'
+  },
+  {
+    badge: 'SLICE', sub: 'Time = Q1 (3D→2D)', title: '2D SLICE (WHERE TIME = Q1)',
+    rh: 'Q1 \\ PROD', ch1: 'Phone', ch2: 'Laptop',
+    r1l: 'Delhi', rv11: '40', rv12: '60',
+    r2l: 'Mumbai', rv21: '30', rv22: '50',
+    note: 'Fixes 1 dimension to a single value → reduces dim by 1',
+    q2Op: 0.12, cells: ['#fff4ee', '#fff4ee', '#fff4ee', '#fff4ee'],
+    desc: '<span class="tag">[SLICE]</span> Selects a single value on <strong>one</strong> dimension (e.g., <code>Time = Q1</code>), cutting a flat 2D sheet out of the 3D cube (drops Q2).'
+  },
+  {
+    badge: 'DICE', sub: 'Sub-Cube Filter', title: 'SUB-CUBE (DELHI & Q1/Q2 & PHONE)',
+    rh: 'TIME \\ PROD', ch1: 'Phone (only)', ch2: '— (filtered)',
+    r1l: 'Delhi · Q1', rv11: '40', rv12: '—',
+    r2l: 'Delhi · Q2', rv21: '45', rv22: '—',
+    note: 'Filters 2+ dimensions → smaller sub-cube (keeps 3D)',
+    q2Op: 0.65, cells: ['#ecfdf5', '#f4f4f2', '#f4f4f2', '#f4f4f2'],
+    desc: '<span class="tag">[DICE]</span> Applies selection conditions on <strong>two or more</strong> dimensions (e.g., <code>Loc=Delhi AND Prod=Phone</code>), yielding a smaller sub-cube.'
+  },
+  {
+    badge: 'PIVOT', sub: 'Rotate Axes', title: 'ROTATED VIEW (PROD × LOC · Q1)',
+    rh: 'PROD \\ LOC', ch1: 'Delhi', ch2: 'Mumbai',
+    r1l: 'Phone', rv11: '40', rv12: '30',
+    r2l: 'Laptop', rv21: '60', rv22: '50',
+    note: 'Swaps rows ↔ columns; data values stay identical',
+    q2Op: 0.15, cells: ['#eff6ff', '#fff4ee', '#fff4ee', '#eff6ff'],
+    desc: '<span class="tag">[PIVOT]</span> Rotates the data axes (transpose rows and columns) to offer an alternate presentation view without changing underlying values.'
+  }
+];
+
+function initStepper(figEl, count, onStep) {
+  let cur = 0, timer = null;
+  const btns = [...figEl.querySelectorAll('.step-btn')];
+  const prevBtn = figEl.querySelector('[data-prev]');
+  const nextBtn = figEl.querySelector('[data-next]');
+  const playBtn = figEl.querySelector('[data-play]');
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (playBtn) { playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = 'Play'; }
+  }
+  function go(i) {
+    cur = (i + count) % count;
+    btns.forEach((b, idx) => { b.classList.toggle('active', idx === cur); b.setAttribute('aria-pressed', String(idx === cur)); });
+    onStep(cur);
+  }
+  btns.forEach((b, idx) => b.addEventListener('click', () => { stop(); go(idx); }));
+  prevBtn.addEventListener('click', () => { stop(); go(cur - 1); });
+  nextBtn.addEventListener('click', () => { stop(); go(cur + 1); });
+  playBtn.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    playBtn.setAttribute('aria-pressed', 'true'); playBtn.textContent = 'Pause';
+    timer = setInterval(() => go(cur + 1), 2200);
+  });
+  figEl.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(cur - 1); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  go(0);
+}
+
+initStepper(document.getElementById('fig-04'), F4_STEPS.length, idx => {
+  const s = F4_STEPS[idx];
+  const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setT('f4-op-badge', s.badge); setT('f4-op-sub', s.sub); setT('f4-res-title', s.title);
+  setT('f4-rh', s.rh); setT('f4-ch1', s.ch1); setT('f4-ch2', s.ch2);
+  setT('f4-r1l', s.r1l); setT('f4-rv11', s.rv11); setT('f4-rv12', s.rv12);
+  setT('f4-r2l', s.r2l); setT('f4-rv21', s.rv21); setT('f4-rv22', s.rv22);
+  setT('f4-note', s.note);
+  document.getElementById('f4-q2').setAttribute('opacity', s.q2Op);
+  ['f4-c00', 'f4-c01', 'f4-c10', 'f4-c11'].forEach((id, i) => {
+    document.getElementById(id).setAttribute('fill', s.cells[i]);
+  });
+  document.getElementById('f4-desc').innerHTML = s.desc;
+});
+
+// 6. ARM Simulator (FIG 08)
+const TXNS = [
+  ['Bread', 'Milk', 'Butter'],
+  ['Bread', 'Diaper', 'Beer', 'Eggs'],
+  ['Milk', 'Diaper', 'Beer', 'Cola'],
+  ['Bread', 'Milk', 'Diaper', 'Beer'],
+  ['Bread', 'Milk', 'Butter', 'Eggs'],
+  ['Diaper', 'Beer']
+];
+const RULES = [
+  { label: '{Bread} ⇒ {Milk}', x: ['Bread'], y: ['Milk'] },
+  { label: '{Diaper} ⇒ {Beer}', x: ['Diaper'], y: ['Beer'] },
+  { label: '{Milk} ⇒ {Eggs}', x: ['Milk'], y: ['Eggs'] },
+  { label: '{Bread,Milk} ⇒ {Butter}', x: ['Bread', 'Milk'], y: ['Butter'] }
+];
+let activeRule = 0;
+const supSlider = document.getElementById('sim-sup');
+const confSlider = document.getElementById('sim-conf');
+const ruleBtns = [...document.querySelectorAll('#fig-08 .sim-toggle')];
+
+function renderARM() {
+  const r = RULES[activeRule];
+  const minSup = Number(supSlider.value);
+  const minConf = Number(confSlider.value);
+  document.getElementById('lbl-sup').textContent = minSup + '%';
+  document.getElementById('lbl-conf').textContent = minConf + '%';
+
+  let cntX = 0, cntY = 0, cntXY = 0;
+  TXNS.forEach((t, i) => {
+    const hasX = r.x.every(item => t.includes(item));
+    const hasY = r.y.every(item => t.includes(item));
+    if (hasX) cntX++;
+    if (hasY) cntY++;
+    if (hasX && hasY) cntXY++;
+    const row = document.getElementById('f8-t' + (i + 1));
+    const hit = document.getElementById('f8-h' + (i + 1));
+    if (hasX && hasY) {
+      row.setAttribute('fill', '#ecfdf5'); hit.textContent = 'X+Y'; hit.setAttribute('fill', '#059669');
+    } else if (hasX) {
+      row.setAttribute('fill', '#fffbeb'); hit.textContent = 'X'; hit.setAttribute('fill', '#d97706');
+    } else {
+      row.setAttribute('fill', '#ffffff'); hit.textContent = '—'; hit.setAttribute('fill', '#71717a');
+    }
+  });
+
+  const N = TXNS.length;
+  const sup = (cntXY / N) * 100;
+  const conf = cntX ? (cntXY / cntX) * 100 : 0;
+  const py = cntY / N;
+  const lift = py ? (conf / 100) / py : 0;
+  const passSup = sup >= minSup - 1e-6;
+  const passConf = conf >= minConf - 1e-6;
+  const pass = passSup && passConf;
+
+  document.getElementById('f8-rtitle').textContent = 'RULE: ' + r.label;
+  document.getElementById('f8-sup-val').textContent = cntXY + '/' + N + ' = ' + sup.toFixed(1) + '%';
+  document.getElementById('f8-sup-val').setAttribute('fill', passSup ? '#059669' : '#dc2626');
+  document.getElementById('f8-sup-bar').setAttribute('width', (384 * sup / 100).toFixed(1));
+  document.getElementById('f8-sup-bar').setAttribute('fill', passSup ? '#059669' : '#dc2626');
+  const sx = (454 + 384 * minSup / 100).toFixed(1);
+  document.getElementById('f8-sup-thr').setAttribute('x1', sx);
+  document.getElementById('f8-sup-thr').setAttribute('x2', sx);
+
+  document.getElementById('f8-conf-val').textContent = cntXY + '/' + cntX + ' = ' + conf.toFixed(1) + '%';
+  document.getElementById('f8-conf-val').setAttribute('fill', passConf ? '#059669' : '#dc2626');
+  document.getElementById('f8-conf-bar').setAttribute('width', (384 * conf / 100).toFixed(1));
+  document.getElementById('f8-conf-bar').setAttribute('fill', passConf ? '#059669' : '#dc2626');
+  const cx = (454 + 384 * minConf / 100).toFixed(1);
+  document.getElementById('f8-conf-thr').setAttribute('x1', cx);
+  document.getElementById('f8-conf-thr').setAttribute('x2', cx);
+
+  const liftTag = lift > 1.02 ? 'Positive' : (lift < 0.98 ? 'Negative' : 'Neutral');
+  document.getElementById('f8-lift-val').textContent = lift.toFixed(2) + ' (' + liftTag + ')';
+  document.getElementById('f8-verd-box').setAttribute('fill', pass ? '#ecfdf5' : '#fef2f2');
+  document.getElementById('f8-verd-box').setAttribute('stroke', pass ? '#059669' : '#dc2626');
+  document.getElementById('f8-verd-txt').textContent = pass ? '✓ STRONG RULE' : '✗ PRUNED / FAIL';
+  document.getElementById('f8-verd-txt').setAttribute('fill', pass ? '#059669' : '#dc2626');
+}
+
+ruleBtns.forEach((b, idx) => b.addEventListener('click', () => {
+  activeRule = idx;
+  ruleBtns.forEach((x, i) => x.setAttribute('aria-pressed', String(i === idx)));
+  renderARM();
+}));
+supSlider.addEventListener('input', renderARM);
+confSlider.addEventListener('input', renderARM);
+renderARM();
+</script>
+</body>
+</html>
